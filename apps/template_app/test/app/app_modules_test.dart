@@ -1,0 +1,25 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kit_app/kit_app.dart';
+import 'package:kit_core/kit_core.dart';
+import 'package:template_app/app/app_modules.dart';
+
+void main() {
+  List<String> active(DataMode mode) => [
+    for (final module in resolveModules(appModules, mode)) module.name,
+  ];
+
+  test('offline: no sign-in, backup instead', () {
+    expect(active(DataMode.offline), [
+      'onboarding',
+      'notes',
+      'settings',
+      'backup',
+    ]);
+  });
+
+  test('online and hybrid: sign-in guard, no file backup', () {
+    for (final mode in [DataMode.online, DataMode.hybrid]) {
+      expect(active(mode), ['onboarding', 'auth', 'notes', 'settings']);
+    }
+  });
+}

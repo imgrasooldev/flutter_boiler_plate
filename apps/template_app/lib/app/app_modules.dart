@@ -1,10 +1,25 @@
 import 'package:kit_app/kit_app.dart';
 
+import '../features/auth/auth_module.dart';
+import '../features/backup/backup_module.dart';
 import '../features/notes/notes_module.dart';
+import '../features/onboarding/onboarding_module.dart';
 import '../features/settings/settings_module.dart';
 
-/// The whole app, feature by feature. Order = bottom-navigation order.
+/// The whole app, feature by feature.
+///
+/// * Order = route-guard order (onboarding before sign-in) and
+///   bottom-navigation order (notes, then settings).
+/// * Each module decides for itself which data modes it runs in: `AuthModule`
+///   only with a server, `BackupModule` only without one. Keep them all
+///   listed — the right ones switch on per build.
 ///
 /// Add a feature: generate it (`mason make feature`), then add one line here.
 /// Remove a feature: delete its line and folder.
-const List<FeatureModule> appModules = [NotesModule(), SettingsModule()];
+const List<FeatureModule> appModules = [
+  OnboardingModule(),
+  AuthModule(),
+  NotesModule(),
+  SettingsModule(),
+  BackupModule(),
+];

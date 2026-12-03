@@ -179,4 +179,118 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get offlineBannerOnline =>
+      'آپ آف لائن ہیں۔ کچھ کاموں کے لیے انٹرنیٹ چاہیے۔';
+
+  @override
+  String get offlineBannerHybrid =>
+      'آپ آف لائن ہیں۔ تبدیلیاں محفوظ ہیں اور بعد میں سنک ہو جائیں گی۔';
+
+  @override
+  String get settingsAccount => 'اکاؤنٹ';
+
+  @override
+  String get settingsBackup => 'بیک اپ';
+
+  @override
+  String get loginTitle => 'سائن اِن';
+
+  @override
+  String get loginEmail => 'ای میل';
+
+  @override
+  String get loginEmailInvalid => 'درست ای میل لکھیں';
+
+  @override
+  String get loginPassword => 'پاس ورڈ';
+
+  @override
+  String get loginPasswordRequired => 'اپنا پاس ورڈ لکھیں';
+
+  @override
+  String get loginSubmit => 'سائن اِن';
+
+  @override
+  String get loginWrongCredentials => 'ای میل یا پاس ورڈ غلط ہے۔';
+
+  @override
+  String get signOut => 'سائن آؤٹ';
+
+  @override
+  String get signOutTitle => 'سائن آؤٹ کریں؟';
+
+  @override
+  String get signOutMessage =>
+      'ایپ استعمال کرنے کے لیے دوبارہ سائن اِن کرنا ہوگا۔';
+
+  @override
+  String get onboarding1Title => 'تیز اور آسان';
+
+  @override
+  String get onboarding1Body => 'ہر چیز بس ایک ٹیپ کی دوری پر۔';
+
+  @override
+  String get onboarding2Title => 'انٹرنیٹ کے بغیر بھی';
+
+  @override
+  String get onboarding2Body =>
+      'آف لائن کام جاری رکھیں۔ آپ کا ڈیٹا ڈیوائس پر محفوظ ہے۔';
+
+  @override
+  String get onboarding3Title => 'آپ کا اور نجی';
+
+  @override
+  String get onboarding3Body => 'آپ کا ڈیٹا محفوظ اور آپ کے اختیار میں ہے۔';
+
+  @override
+  String get onboardingSkip => 'چھوڑیں';
+
+  @override
+  String get onboardingNext => 'اگلا';
+
+  @override
+  String get onboardingStart => 'شروع کریں';
+
+  @override
+  String get backupExport => 'فائل میں بیک اپ';
+
+  @override
+  String get backupExportHint =>
+      'سارا ڈیٹا محفوظ کریں اور فائل سنبھال کر رکھیں۔';
+
+  @override
+  String get backupRestore => 'فائل سے واپس لائیں';
+
+  @override
+  String get backupRestoreHint => 'اس ڈیوائس کا ڈیٹا بیک اپ سے بدل دیں۔';
+
+  @override
+  String get backupRestoreTitle => 'سارا ڈیٹا بدل دیں؟';
+
+  @override
+  String get backupRestoreMessage =>
+      'اس ڈیوائس کی ہر چیز بیک اپ سے بدل جائے گی۔ یہ واپس نہیں ہو سکتا۔';
+
+  @override
+  String backupRestored(int rows) {
+    return '$rows ریکارڈ واپس آ گئے';
+  }
+
+  @override
+  String get updateRequiredTitle => 'اپ ڈیٹ ضروری ہے';
+
+  @override
+  String get updateRequiredMessage =>
+      'یہ ورژن اب نہیں چلتا۔ جاری رکھنے کے لیے اپ ڈیٹ کریں۔';
+
+  @override
+  String get updateNow => 'اپ ڈیٹ';
+
+  @override
+  String get updateAvailable => 'نیا ورژن آ گیا ہے';
+
+  @override
+  String get updateLater => 'بعد میں';
 }

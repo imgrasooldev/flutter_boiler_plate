@@ -16,12 +16,16 @@ class ApiClient {
   new(this._dio);
 
   /// Production setup: base URL, timeouts, JSON headers and bearer token.
+  ///
+  /// Tests pass an [httpAdapter] that answers from a script, so the whole
+  /// stack (interceptors, error mapping) runs without a network.
   factory create({
     required String baseUrl,
     required TokenStore tokens,
     void Function()? onUnauthorized,
     Duration timeout = const Duration(seconds: 20),
     List<Interceptor> extraInterceptors = const [],
+    HttpClientAdapter? httpAdapter,
   }) {
     final dio = Dio(
       BaseOptions(
@@ -33,6 +37,7 @@ class ApiClient {
         contentType: Headers.jsonContentType,
       ),
     );
+    if (httpAdapter != null) dio.httpClientAdapter = httpAdapter;
     dio.interceptors.addAll([
       AuthInterceptor(tokens, onUnauthorized: onUnauthorized),
       ...extraInterceptors,

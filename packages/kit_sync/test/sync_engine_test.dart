@@ -178,4 +178,17 @@ void main() {
     expect(policy.delayFor(3).inMilliseconds, inInclusiveRange(3200, 4800));
     expect(policy.delayFor(30).inMilliseconds, lessThanOrEqualTo(12000));
   });
+
+  test('syncs again when the connection comes back', () async {
+    final monitor = FakeConnectivityMonitor(online: false);
+    engine.syncOnReconnect(monitor.watchOnline());
+    await recordNote('n1');
+    await pumpEventQueue();
+    expect(transport.pushed, isEmpty, reason: 'still offline');
+
+    monitor.online = true;
+    await pumpEventQueue();
+
+    expect(transport.pushed, hasLength(1));
+  });
 }

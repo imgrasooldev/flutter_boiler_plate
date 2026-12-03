@@ -180,4 +180,118 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get offlineBannerOnline =>
+      'You\'re offline. Some actions need a connection.';
+
+  @override
+  String get offlineBannerHybrid =>
+      'You\'re offline. Changes are saved and will sync later.';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsBackup => 'Backup';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get loginEmail => 'Email';
+
+  @override
+  String get loginEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get loginPassword => 'Password';
+
+  @override
+  String get loginPasswordRequired => 'Enter your password';
+
+  @override
+  String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginWrongCredentials => 'Email or password is incorrect.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutMessage => 'You will need to sign in again to use the app.';
+
+  @override
+  String get onboarding1Title => 'Fast and simple';
+
+  @override
+  String get onboarding1Body => 'Everything you need, one tap away.';
+
+  @override
+  String get onboarding2Title => 'Works without internet';
+
+  @override
+  String get onboarding2Body =>
+      'Keep working offline. Your data is saved on the device.';
+
+  @override
+  String get onboarding3Title => 'Yours and private';
+
+  @override
+  String get onboarding3Body => 'Your data stays safe and under your control.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get backupExport => 'Back up to a file';
+
+  @override
+  String get backupExportHint =>
+      'Save all your data and keep the file somewhere safe.';
+
+  @override
+  String get backupRestore => 'Restore from a file';
+
+  @override
+  String get backupRestoreHint =>
+      'Replace the data on this device with a backup.';
+
+  @override
+  String get backupRestoreTitle => 'Replace all data?';
+
+  @override
+  String get backupRestoreMessage =>
+      'Everything on this device will be replaced by the backup. This cannot be undone.';
+
+  @override
+  String backupRestored(int rows) {
+    return 'Restored $rows records';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String get updateRequiredMessage =>
+      'This version is no longer supported. Please update to continue.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateAvailable => 'A new version is available';
+
+  @override
+  String get updateLater => 'Later';
 }

@@ -63,5 +63,44 @@
   "syncPending": "{count, plural, =0{All changes synced} =1{1 change waiting} other{{count} changes waiting}}",
   "@syncPending": {
     "placeholders": { "count": { "type": "int" } }
-  }
+  },
+
+  "offlineBannerOnline": "You're offline. Some actions need a connection.",
+  "offlineBannerHybrid": "You're offline. Changes are saved and will sync later.",
+  "settingsAccount": "Account",
+  "settingsBackup": "Backup",
+  "loginTitle": "Sign in",
+  "loginEmail": "Email",
+  "loginEmailInvalid": "Enter a valid email address",
+  "loginPassword": "Password",
+  "loginPasswordRequired": "Enter your password",
+  "loginSubmit": "Sign in",
+  "loginWrongCredentials": "Email or password is incorrect.",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutMessage": "You will need to sign in again to use the app.",
+  "onboarding1Title": "Fast and simple",
+  "onboarding1Body": "Everything you need, one tap away.",
+  "onboarding2Title": "Works without internet",
+  "onboarding2Body": "Keep working offline. Your data is saved on the device.",
+  "onboarding3Title": "Yours and private",
+  "onboarding3Body": "Your data stays safe and under your control.",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingStart": "Get started",
+  "backupExport": "Back up to a file",
+  "backupExportHint": "Save all your data and keep the file somewhere safe.",
+  "backupRestore": "Restore from a file",
+  "backupRestoreHint": "Replace the data on this device with a backup.",
+  "backupRestoreTitle": "Replace all data?",
+  "backupRestoreMessage": "Everything on this device will be replaced by the backup. This cannot be undone.",
+  "backupRestored": "Restored {rows} records",
+  "@backupRestored": {
+    "placeholders": { "rows": { "type": "int" } }
+  },
+  "updateRequiredTitle": "Update required",
+  "updateRequiredMessage": "This version is no longer supported. Please update to continue.",
+  "updateNow": "Update",
+  "updateAvailable": "A new version is available",
+  "updateLater": "Later"
 }

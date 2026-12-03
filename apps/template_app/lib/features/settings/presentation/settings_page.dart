@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_sync/kit_sync.dart';
 import 'package:kit_ui/kit_ui.dart';
@@ -10,9 +11,13 @@ import 'appearance_cubit.dart';
 import 'sync_status_cubit.dart';
 
 class SettingsPage extends StatelessWidget {
-  const new({required this.dataMode, super.key});
+  const new({required this.dataMode, this.sections = const [], super.key});
 
   final DataMode dataMode;
+
+  /// Blocks contributed by other modules (account, backup…). Settings shows
+  /// them without knowing what they are.
+  final List<SettingsSection> sections;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +89,11 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
               if (dataMode.usesOutbox) ...[Space.gapSm, const _SyncCard()],
+              for (final section in sections) ...[
+                Space.gapLg,
+                _SectionTitle(section.title(context)),
+                section.builder(context),
+              ],
             ],
           ),
         ),

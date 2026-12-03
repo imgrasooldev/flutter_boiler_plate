@@ -339,6 +339,30 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 - Pluggable crash reporter
 - Log redaction of tokens/passwords
 - Secure token storage
+- Remote config + forced update
+- Screen analytics (pluggable)
+
+</td></tr>
+<tr><td valign="top">
+
+**Per-mode modules**
+- Onboarding (all modes)
+- Sign-in + route guard (online / hybrid)
+- Backup & restore (offline)
+
+</td><td valign="top">
+
+**Connectivity**
+- Offline banner (online / hybrid)
+- Sync the moment you reconnect
+- Cached session opens offline
+
+</td><td valign="top">
+
+**Settings plug-ins**
+- Modules add their own tiles
+- Settings imports no feature
+- Account, sync, backup cards
 
 </td></tr>
 </table>
@@ -355,6 +379,7 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 | [Adding a feature](docs/new-feature.md) | Every new screen or entity |
 | [State management](docs/state-management.md) | Writing a Bloc or Cubit |
 | [Database](docs/database.md) | Adding tables, migrations, web support |
+| [App services](docs/app-services.md) | Sign-in, onboarding, offline banner, remote config, force update, backup |
 | [Sync protocol](docs/sync-protocol.md) | Building the backend for hybrid apps |
 | [Testing](docs/testing.md) | Writing repository, bloc and widget tests |
 | [Design system](docs/design-system.md) | Building UI, theming, re-branding |
@@ -370,10 +395,13 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 - [x] Offline / online / hybrid data modes with sync engine
 - [x] Feature generator (Mason) and CI
 - [ ] Laravel sync backend starter (`/v1/sync/push`, `/v1/sync/pull`)
-- [ ] Backup & restore (export/import with schema-version checks)
+- [x] Backup & restore (export/import with schema-version checks)
+- [x] Sign-in with route guard, offline banner, sync on reconnect
+- [x] Remote config, feature flags, forced / optional update
+- [x] Onboarding module and screen analytics
 - [ ] Local notifications & reminders module
 - [ ] In-app purchases / entitlements module (`kit_billing`)
-- [ ] Onboarding module and app-icon/splash generator script
+- [ ] App-icon / splash generator script
 
 ---
 

@@ -50,6 +50,7 @@ class SyncEngine implements SyncRequester {
   SyncStatus _status = const SyncStatus();
   Future<Result<void>>? _running;
   Timer? _autoSyncTimer;
+  StreamSubscription<bool>? _reconnectSubscription;
 
   SyncStatus get status => _status;
 
@@ -74,8 +75,24 @@ class SyncEngine implements SyncRequester {
     _autoSyncTimer = Timer.periodic(interval, (_) => requestSync());
   }
 
+  /// Syncs every time [online] flips from `false` to `true`, so edits made
+  /// without a connection reach the server as soon as it is back.
+  ///
+  /// ```dart
+  /// engine.syncOnReconnect(connectivity.watchOnline());
+  /// ```
+  void syncOnReconnect(Stream<bool> online) {
+    unawaited(_reconnectSubscription?.cancel());
+    var wasOnline = true;
+    _reconnectSubscription = online.listen((isOnline) {
+      if (isOnline && !wasOnline) requestSync();
+      wasOnline = isOnline;
+    });
+  }
+
   Future<void> dispose() async {
     _autoSyncTimer?.cancel();
+    await _reconnectSubscription?.cancel();
     await _pendingSubscription.cancel();
     await _statusController.close();
   }

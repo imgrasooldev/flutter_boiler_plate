@@ -25,8 +25,15 @@ class NotesModule extends FeatureModule {
 }
 ```
 
-`assertModulesSupport(modules, mode)` fails at startup if a module does not
-support the configured `DataMode`.
+Optional hooks: `enabledIn(mode)` (switch the module on per data mode),
+`initialize`, `redirect` (route guard), `routerRefresh` and
+`settingsSections`. See [App services](../../docs/app-services.md).
+
+`resolveModules(modules, mode)` keeps the enabled modules and fails at
+startup if one of them does not support the configured `DataMode`.
+
+Also here: `ConnectivityPlusMonitor`, `AnalyticsRouteObserver`,
+`RouterRefresh`.
 
 ## bootstrap
 

@@ -51,7 +51,10 @@ class SettingsModule extends FeatureModule {
       path: path,
       builder: (context, state) {
         final mode = di<AppConfig>().dataMode;
-        final page = SettingsPage(dataMode: mode);
+        final page = SettingsPage(
+          dataMode: mode,
+          sections: di<SettingsSections>().all,
+        );
         return mode.usesOutbox
             ? BlocProvider(create: (_) => di<SyncStatusCubit>(), child: page)
             : page;

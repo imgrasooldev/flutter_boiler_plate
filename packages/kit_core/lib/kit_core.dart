@@ -4,11 +4,18 @@
 /// of any feature can depend on it freely.
 library;
 
+export 'src/analytics/analytics.dart';
 export 'src/config/app_config.dart';
 export 'src/config/data_mode.dart';
+export 'src/connectivity/connectivity_monitor.dart';
 export 'src/errors/failure.dart';
 export 'src/logging/app_logger.dart';
+export 'src/remote_config/app_version.dart';
+export 'src/remote_config/remote_config.dart';
+export 'src/remote_config/remote_config_service.dart';
 export 'src/result/result.dart';
+export 'src/security/session_expiry.dart';
 export 'src/security/token_store.dart';
+export 'src/storage/preferences_store.dart';
 export 'src/time/clock.dart';
 export 'src/utils/id_generator.dart';
