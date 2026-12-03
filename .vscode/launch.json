@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "App · dev",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/template_app",
+      "program": "lib/main.dart",
+      "args": ["--dart-define-from-file=env/dev.json"]
+    },
+    {
+      "name": "App · staging (hybrid)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/template_app",
+      "program": "lib/main.dart",
+      "args": ["--dart-define-from-file=env/staging.json"]
+    },
+    {
+      "name": "App · prod (release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "cwd": "apps/template_app",
+      "program": "lib/main.dart",
+      "args": ["--dart-define-from-file=env/prod.json"]
+    }
+  ]
+}

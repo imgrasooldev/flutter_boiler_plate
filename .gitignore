@@ -1,0 +1,30 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec_overrides.yaml
+coverage/
+*.iml
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+
+# FVM
+.fvm/flutter_sdk
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets never live in the repo
+env/*.local.json
+*.keystore
+*.jks
+key.properties
+GoogleService-Info.plist
+google-services.json
+
+# Flutter tool state
+.flutter-plugins
+.flutter-plugins-dependencies

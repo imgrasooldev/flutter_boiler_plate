@@ -1,0 +1,17 @@
+name: kit_network
+description: HTTP layer — Dio client returning Result, error mapping, auth header, sync transport.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  dio: ^5.8.0
+  kit_core: ^0.1.0
+  kit_sync: ^0.1.0
+
+dev_dependencies:
+  test: ^1.26.0
+  very_good_analysis: ^11.1.0

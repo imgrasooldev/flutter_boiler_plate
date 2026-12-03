@@ -1,0 +1,18 @@
+name: feature
+description: A complete offline-first feature (domain, data, presentation, module) following the notes example.
+version: 0.1.0
+
+environment:
+  mason: ^0.1.0
+
+vars:
+  name:
+    type: string
+    description: Singular entity name
+    default: expense
+    prompt: Entity name (singular)?
+  plural:
+    type: string
+    description: Plural, used for the table, list screen and route
+    default: expenses
+    prompt: Plural form?

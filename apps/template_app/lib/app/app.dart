@@ -1,0 +1,35 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kit_ui/kit_ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/settings/presentation/appearance_cubit.dart';
+import '../l10n/l10n.dart';
+import 'di/injector.dart';
+
+/// Root widget. Re-brand the whole app by changing [_theme]'s seed color.
+class App extends StatelessWidget {
+  const new({super.key});
+
+  /// Change the seed (e.g. `AppTheme(seedColor: Color(0xFF00897B))`) to
+  /// re-brand every screen.
+  static const _theme = AppTheme();
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: di<AppearanceCubit>(),
+    child: BlocBuilder<AppearanceCubit, AppearanceState>(
+      builder: (context, appearance) => MaterialApp.router(
+        onGenerateTitle: (context) => context.l10n.appTitle,
+        debugShowCheckedModeBanner: false,
+        theme: _theme.light,
+        darkTheme: _theme.dark,
+        themeMode: appearance.themeMode,
+        locale: appearance.locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: di<GoRouter>(),
+      ),
+    ),
+  );
+}

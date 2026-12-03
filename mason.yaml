@@ -1,0 +1,5 @@
+bricks:
+  feature:
+    path: bricks/feature
+  feature_test:
+    path: bricks/feature_test

@@ -1,0 +1,24 @@
+# One lint policy for the whole monorepo. Packages include this file.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/l10n/gen/**"
+    - "bricks/**"
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Doc comments are written where they add meaning, not on every getter.
+    public_member_api_docs: false
+    # Feature folders use relative imports inside themselves; packages export barrels.
+    always_use_package_imports: false
+    prefer_relative_imports: true
+    # Line length is enforced by `dart format`.
+    lines_longer_than_80_chars: false
+    # Failure.toString uses runtimeType for readable logs only.
+    no_runtimetype_tostring: false

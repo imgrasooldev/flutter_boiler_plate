@@ -1,0 +1,67 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter Kit",
+
+  "navNotes": "Notes",
+  "navSettings": "Settings",
+
+  "notesTitle": "Notes",
+  "notesSearchHint": "Search notes",
+  "notesEmptyTitle": "No notes yet",
+  "notesEmptyMessage": "Your notes stay on this device and work without internet.",
+  "notesNoResults": "Nothing matches your search",
+  "noteNew": "New note",
+  "noteEdit": "Edit note",
+  "noteUntitled": "Untitled",
+  "noteTitleLabel": "Title",
+  "noteBodyLabel": "Write something…",
+  "noteSaved": "Note saved",
+  "noteDeleted": "Note deleted",
+  "noteDeleteTitle": "Delete this note?",
+  "noteDeleteMessage": "This cannot be undone.",
+  "noteTitleRequired": "Please give the note a title",
+  "noteTitleTooLong": "Keep the title under {max} characters",
+  "@noteTitleTooLong": {
+    "placeholders": { "max": { "type": "int" } }
+  },
+
+  "actionSave": "Save",
+  "actionDelete": "Delete",
+  "actionCancel": "Cancel",
+  "actionRetry": "Try again",
+  "actionRefresh": "Refresh",
+
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorOffline": "You are offline. Check your connection.",
+  "errorTimeout": "The server is taking too long. Try again shortly.",
+  "errorServer": "The server had a problem. Try again shortly.",
+  "errorSession": "Your session has expired. Please sign in again.",
+  "errorNotFound": "This item no longer exists.",
+  "errorConflict": "This was changed on another device. Refresh and try again.",
+  "errorStorage": "Could not save on this device. Is storage full?",
+  "errorValidation": "Please check the highlighted fields.",
+
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsLanguage": "Language",
+  "languageSystem": "System",
+  "settingsData": "Data",
+  "dataModeOffline": "Offline — data stays on this device",
+  "dataModeOnline": "Online — data lives on the server",
+  "dataModeHybrid": "Hybrid — works offline, syncs when online",
+  "syncNow": "Sync now",
+  "syncNever": "Not synced yet",
+  "syncInProgress": "Syncing…",
+  "syncLastAt": "Last synced {time}",
+  "@syncLastAt": {
+    "placeholders": { "time": { "type": "DateTime", "format": "yMMMd Hm", "isCustomDateFormat": "true" } }
+  },
+  "syncPending": "{count, plural, =0{All changes synced} =1{1 change waiting} other{{count} changes waiting}}",
+  "@syncPending": {
+    "placeholders": { "count": { "type": "int" } }
+  }
+}

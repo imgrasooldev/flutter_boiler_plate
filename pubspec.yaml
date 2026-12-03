@@ -1,0 +1,47 @@
+name: flutter_kit_workspace
+description: Monorepo root for Flutter Kit — reusable packages + app template.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+# Dart pub workspace: one `flutter pub get` at the root resolves every package.
+workspace:
+  - packages/kit_core
+  - packages/kit_sync
+  - packages/kit_network
+  - packages/kit_data
+  - packages/kit_ui
+  - packages/kit_app
+  - apps/template_app
+
+dev_dependencies:
+  melos: ^8.6.0
+
+melos:
+  scripts:
+    analyze:
+      description: Static analysis for every package.
+      run: flutter analyze .
+    format:
+      description: Format all Dart code.
+      run: dart format packages apps
+    format:check:
+      description: Fail if any file is not formatted (used by CI).
+      run: dart format --set-exit-if-changed packages apps
+    test:
+      description: Run tests in every package that has a test/ folder.
+      exec: flutter test
+      packageFilters:
+        dirExists: test
+    gen:
+      description: Run code generation (Drift) in packages that need it.
+      exec: dart run build_runner build
+      packageFilters:
+        dependsOn: build_runner
+    check:
+      description: Everything CI runs, in one command.
+      steps:
+        - format:check
+        - analyze
+        - test

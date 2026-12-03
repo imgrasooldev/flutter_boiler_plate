@@ -1,0 +1,16 @@
+name: kit_sync
+description: Offline-first sync engine — outbox, cursor pulls, conflict policies, retry with backoff. Pure Dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  kit_core: ^0.1.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  test: ^1.26.0
+  very_good_analysis: ^11.1.0
