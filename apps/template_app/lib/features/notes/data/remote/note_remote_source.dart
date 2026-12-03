@@ -15,7 +15,7 @@ class NoteRemoteSource {
   Future<Result<List<NoteDto>>> fetchAll() => _api.get(
     _path,
     decode: (json) => [
-      for (final item in _data(json)! as List)
+      for (final item in unwrapData(json)! as List)
         NoteDto.fromJson((item as Map).cast()),
     ],
   );
@@ -24,11 +24,8 @@ class NoteRemoteSource {
   Future<Result<NoteDto>> upsert(NoteDto note) => _api.put(
     '$_path/${note.id}',
     body: note.toJson(),
-    decode: (json) => NoteDto.fromJson((_data(json)! as Map).cast()),
+    decode: (json) => NoteDto.fromJson(unwrapObject(json)),
   );
 
   Future<Result<void>> delete(String id) => _api.delete('$_path/$id');
-
-  /// Laravel API resources wrap payloads in `{"data": …}`.
-  static Object? _data(Object? json) => (json! as Map)['data'];
 }

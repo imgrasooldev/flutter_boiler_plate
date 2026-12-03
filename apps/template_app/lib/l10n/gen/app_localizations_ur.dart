@@ -293,4 +293,57 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get updateLater => 'بعد میں';
+
+  @override
+  String get settingsSecurity => 'حفاظت';
+
+  @override
+  String get settingsNotifications => 'اطلاعات';
+
+  @override
+  String get appLockSwitch => 'فنگر پرنٹ یا چہرے سے لاک';
+
+  @override
+  String get appLockHint =>
+      'ایپ کھلنے پر یا 30 سیکنڈ بعد واپس آنے پر ان لاک مانگیں۔';
+
+  @override
+  String get appLockUnavailable =>
+      'اس ڈیوائس پر فنگر پرنٹ، چہرہ یا پن لاک نہیں ہے۔';
+
+  @override
+  String get appLockTitle => 'ایپ لاک ہے';
+
+  @override
+  String get appLockUnlock => 'ان لاک کریں';
+
+  @override
+  String get appLockReason => 'جاری رکھنے کے لیے ان لاک کریں';
+
+  @override
+  String get notificationsAllow => 'اطلاعات کی اجازت دیں';
+
+  @override
+  String get notificationsAllowed => 'اطلاعات آن ہیں';
+
+  @override
+  String get notificationsDenied =>
+      'اطلاعات بند ہیں۔ سسٹم سیٹنگز سے آن کر سکتے ہیں۔';
+
+  @override
+  String get notificationsTest => 'آزمائشی یاد دہانی بھیجیں';
+
+  @override
+  String get notificationsTestHint =>
+      '5 سیکنڈ میں آئے گی، چاہے ایپ بند کر دیں۔';
+
+  @override
+  String get notificationsTestScheduled =>
+      'یاد دہانی 5 سیکنڈ بعد کے لیے لگ گئی';
+
+  @override
+  String get notificationsTestTitle => 'کام کر رہا ہے!';
+
+  @override
+  String get notificationsTestBody => 'سیٹنگز کھولنے کے لیے ٹیپ کریں۔';
 }

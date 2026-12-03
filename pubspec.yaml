@@ -16,6 +16,7 @@ workspace:
   - apps/template_app
 
 dev_dependencies:
+  image: ^4.13.1
   melos: ^8.6.0
 
 melos:
@@ -39,6 +40,12 @@ melos:
       exec: dart run build_runner build
       packageFilters:
         dependsOn: build_runner
+    brand:
+      description: App icons (flutter_launcher_icons) + native splash from apps/template_app/assets/brand.
+      run: dart pub global activate flutter_launcher_icons && cd apps/template_app && dart pub global run flutter_launcher_icons -f flutter_launcher_icons.yaml && cd ../.. && dart run tool/brand_splash.dart
+    version:bump:
+      description: "Bump the app version: melos run version:bump -- patch|minor|major"
+      run: dart run tool/bump_version.dart
     check:
       description: Everything CI runs, in one command.
       steps:

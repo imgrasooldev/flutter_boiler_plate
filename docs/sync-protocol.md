@@ -1,7 +1,9 @@
 # Sync protocol (hybrid mode)
 
-The contract between `HttpSyncTransport` (`kit_network`) and any backend.
-A Laravel implementation needs two routes and one table per entity.
+The contract between `HttpSyncTransport` (`kit_network`) and any backend —
+Laravel, FastAPI, Django, Node, Go. It needs two routes and one table per
+entity. The rest of the API (auth, config, errors, paging) is in
+[Backend contract](backend-contract.md).
 
 ## Push — `POST /v1/sync/push`
 
@@ -67,7 +69,9 @@ Server rules:
   `ClientWinsWhilePending` never overwrites an unsynced local edit.
 - Failed pushes retry with exponential backoff + jitter (5 s → 30 min).
 
-## Laravel sketch
+## Backend sketches
+
+### Laravel
 
 ```php
 Route::middleware('auth:sanctum')->prefix('v1/sync')->group(function () {
@@ -78,3 +82,34 @@ Route::middleware('auth:sanctum')->prefix('v1/sync')->group(function () {
 
 Each syncable model: `uuid` primary key, `version`, `change_seq` (indexed),
 `deleted_at`, `updated_at`, and a `user_id` scope.
+
+### FastAPI (Python)
+
+```python
+router = APIRouter(prefix="/v1/sync", dependencies=[Depends(current_user)])
+
+@router.post("/push")
+async def push(body: PushRequest, user: User = Depends(current_user)) -> PushResponse:
+    accepted, rejected = [], {}
+    async with db.transaction():
+        for change in body.changes:
+            if await already_processed(change.id):        # idempotency
+                accepted.append(change.id); continue
+            error = await apply_change(user, change)        # bumps change_seq
+            (rejected.__setitem__(change.id, error) if error else accepted.append(change.id))
+            await mark_processed(change.id)
+    return PushResponse(accepted=accepted, rejected=rejected)
+
+@router.get("/pull")
+async def pull(entity: str, cursor: int = 0, limit: int = 200, user: User = Depends(current_user)):
+    rows = await changed_after(user, entity, cursor, limit + 1)   # ORDER BY change_seq
+    page = rows[:limit]
+    return {
+        "changes": [{"entity_id": r.id, "payload": r.as_dict()} for r in page],
+        "next_cursor": str(page[-1].change_seq) if page else str(cursor),
+        "has_more": len(rows) > limit,
+    }
+```
+
+Same columns as above: UUID primary key, `version`, indexed `change_seq`,
+`deleted_at`, `updated_at`, and the owner scope.

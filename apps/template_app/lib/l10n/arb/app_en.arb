@@ -102,5 +102,22 @@
   "updateRequiredMessage": "This version is no longer supported. Please update to continue.",
   "updateNow": "Update",
   "updateAvailable": "A new version is available",
-  "updateLater": "Later"
+  "updateLater": "Later",
+
+  "settingsSecurity": "Security",
+  "settingsNotifications": "Notifications",
+  "appLockSwitch": "Lock with fingerprint or face",
+  "appLockHint": "Ask to unlock when the app opens or returns after 30 seconds.",
+  "appLockUnavailable": "This device has no fingerprint, face or PIN lock.",
+  "appLockTitle": "App locked",
+  "appLockUnlock": "Unlock",
+  "appLockReason": "Unlock to continue",
+  "notificationsAllow": "Allow notifications",
+  "notificationsAllowed": "Notifications are on",
+  "notificationsDenied": "Notifications are off. You can turn them on in system settings.",
+  "notificationsTest": "Send a test reminder",
+  "notificationsTestHint": "Arrives in 5 seconds, even if you close the app.",
+  "notificationsTestScheduled": "Reminder set for 5 seconds from now",
+  "notificationsTestTitle": "It works!",
+  "notificationsTestBody": "Tap to open Settings."
 }

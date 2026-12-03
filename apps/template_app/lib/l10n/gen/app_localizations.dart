@@ -607,6 +607,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get updateLater;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @appLockSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock with fingerprint or face'**
+  String get appLockSwitch;
+
+  /// No description provided for @appLockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to unlock when the app opens or returns after 30 seconds.'**
+  String get appLockHint;
+
+  /// No description provided for @appLockUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no fingerprint, face or PIN lock.'**
+  String get appLockUnavailable;
+
+  /// No description provided for @appLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App locked'**
+  String get appLockTitle;
+
+  /// No description provided for @appLockUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get appLockUnlock;
+
+  /// No description provided for @appLockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock to continue'**
+  String get appLockReason;
+
+  /// No description provided for @notificationsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get notificationsAllow;
+
+  /// No description provided for @notificationsAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are on'**
+  String get notificationsAllowed;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off. You can turn them on in system settings.'**
+  String get notificationsDenied;
+
+  /// No description provided for @notificationsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test reminder'**
+  String get notificationsTest;
+
+  /// No description provided for @notificationsTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives in 5 seconds, even if you close the app.'**
+  String get notificationsTestHint;
+
+  /// No description provided for @notificationsTestScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for 5 seconds from now'**
+  String get notificationsTestScheduled;
+
+  /// No description provided for @notificationsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It works!'**
+  String get notificationsTestTitle;
+
+  /// No description provided for @notificationsTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open Settings.'**
+  String get notificationsTestBody;
 }
 
 class _AppLocalizationsDelegate

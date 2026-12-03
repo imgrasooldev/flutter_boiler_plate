@@ -13,4 +13,5 @@ export 'src/widgets/app_button.dart';
 export 'src/widgets/app_text_field.dart';
 export 'src/widgets/confirm_dialog.dart';
 export 'src/widgets/offline_banner.dart';
+export 'src/widgets/paged_list_view.dart';
 export 'src/widgets/state_views.dart';

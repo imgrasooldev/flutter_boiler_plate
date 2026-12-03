@@ -13,10 +13,13 @@ dependencies:
   connectivity_plus: ^7.3.2
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.0.4
   get_it: ^9.3.0
   go_router: ^18.1.5
   kit_core: ^0.1.0
   kit_sync: ^0.1.0
+  meta: ^1.19.0
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

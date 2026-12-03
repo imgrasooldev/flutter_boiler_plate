@@ -37,6 +37,19 @@ class SettingsSection {
   final WidgetBuilder builder;
 }
 
+/// The modules active for this build, in order. Registered by the
+/// composition root.
+@immutable
+class ActiveModules {
+  const new(this.all);
+
+  final List<FeatureModule> all;
+
+  /// [child] wrapped by every module's [FeatureModule.wrapApp].
+  Widget wrap(GetIt di, Widget child) =>
+      all.reversed.fold(child, (inner, module) => module.wrapApp(di, inner));
+}
+
 /// Every [SettingsSection] of the active modules, sorted. Registered by the
 /// composition root so the Settings page can show them.
 @immutable
@@ -105,6 +118,11 @@ abstract class FeatureModule {
 
   /// Tiles this module adds to the Settings screen.
   List<SettingsSection> settingsSections(GetIt di) => const [];
+
+  /// Wraps the whole app, below `MaterialApp` and above every page — for
+  /// things that cover any screen (a lock screen, a global overlay).
+  /// Wrappers apply in module order; the first module ends up outermost.
+  Widget wrapApp(GetIt di, Widget child) => child;
 
   /// Adapters for entities this feature syncs (hybrid mode only).
   List<SyncAdapter> syncAdapters(GetIt di) => const [];

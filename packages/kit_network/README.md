@@ -29,7 +29,7 @@ final Result<List<NoteDto>> notes = await api.get(
 | 401 / 403 | `AuthFailure` |
 | 404 | `NotFoundFailure` |
 | 409 | `ConflictFailure` |
-| 422 (Laravel `errors`) | `ValidationFailure(fieldErrors: {field: first message})` |
+| 422, or 400 with fields (Laravel, FastAPI, Django REST) | `ValidationFailure(fieldErrors: {field: first message})` |
 | other 4xx / 5xx | `NetworkFailure(server, statusCode)` |
 
 ## HttpSyncTransport

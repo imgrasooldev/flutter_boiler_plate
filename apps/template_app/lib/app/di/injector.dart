@@ -23,36 +23,50 @@ final GetIt di = GetIt.instance;
 /// | Database, prefs, clock, ids    |       ✓       |    ✓    |    ✓    |
 /// | Analytics, remote config       | ✓ (defaults)  |    ✓    |    ✓    |
 /// | Connectivity                   | always online |    ✓    |    ✓    |
+/// | Local notifications            |       ✓       |    ✓    |    ✓    |
+/// | Push messaging (adapter)       |               |    ✓    |    ✓    |
 /// | ApiClient, tokens, session     |               |    ✓    |    ✓    |
 /// | Outbox, SyncEngine             |               |         |    ✓    |
 ///
 /// Modules are filtered first ([resolveModules]): sign-in only exists with a
 /// server, backup only without one.
 ///
-/// Tests pass their own [database], [connectivity] and [installedVersion] so
-/// no platform plugin is touched.
+/// Tests pass their own [database], [preferences], [connectivity],
+/// [notifier] and [installedVersion] so no platform plugin is touched.
+/// A [background] run (see `background_sync.dart`) wires the same graph but
+/// starts no timers, listeners or network refreshes.
 Future<List<FeatureModule>> configureDependencies(
   AppConfig config,
   List<FeatureModule> allModules, {
   AppDatabase? database,
+  PreferencesStore? preferences,
   ConnectivityMonitor? connectivity,
+  Notifier? notifier,
+  CrashReporter? crashReporter,
   AppVersion? installedVersion,
+  bool background = false,
 }) async {
   final modules = resolveModules(allModules, config.dataMode);
 
-  _registerCore(config, database, connectivity);
+  _registerCore(config, database, preferences, connectivity);
   if (config.dataMode.needsServer) _registerNetwork(config);
   _registerChangeTracking(config, modules);
   _registerRemoteConfig(config);
-  di.registerSingleton<AppVersion>(
-    installedVersion ??
-        AppVersion.parse((await PackageInfo.fromPlatform()).version),
-  );
+  di
+    ..registerSingleton<Notifier>(notifier ?? await LocalNotifier.create())
+    // Swap for an FCM / OneSignal adapter (docs/notifications.md).
+    ..registerSingleton<PushMessaging>(const NoPushMessaging())
+    ..registerSingleton(crashReporter ?? const NoopCrashReporter())
+    ..registerSingleton<AppVersion>(
+      installedVersion ??
+          AppVersion.parse((await PackageInfo.fromPlatform()).version),
+    );
 
   for (final module in modules) {
     module.register(di, config);
   }
   di
+    ..registerSingleton(ActiveModules(modules))
     ..registerSingleton(collectSettingsSections(modules, di))
     ..registerLazySingleton<GoRouter>(() => buildRouter(di, modules));
 
@@ -61,6 +75,13 @@ Future<List<FeatureModule>> configureDependencies(
   for (final module in modules) {
     await module.initialize(di);
   }
+
+  if (background) return modules;
+
+  // A notification whose payload is a route opens that page when tapped.
+  di<Notifier>().taps.listen((payload) {
+    if (payload != null && payload.startsWith('/')) di<GoRouter>().go(payload);
+  });
 
   // Network work happens in the background, never blocking the UI.
   unawaited(di<RemoteConfigService>().refresh());
@@ -72,6 +93,7 @@ Future<List<FeatureModule>> configureDependencies(
 void _registerCore(
   AppConfig config,
   AppDatabase? database,
+  PreferencesStore? preferences,
   ConnectivityMonitor? connectivity,
 ) {
   final logger = ConsoleLogger(
@@ -92,7 +114,9 @@ void _registerCore(
               ? ConnectivityPlusMonitor()
               : const AlwaysOnline()),
     )
-    ..registerLazySingleton<PreferencesStore>(SharedPreferencesStore.new)
+    ..registerLazySingleton<PreferencesStore>(
+      () => preferences ?? SharedPreferencesStore(),
+    )
     ..registerLazySingleton<AppDatabase>(
       () => database ?? AppDatabase(openAppDatabase('app')),
       dispose: (db) => db.close(),

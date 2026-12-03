@@ -124,4 +124,19 @@ void main() {
     expect(auth.state, const SignedOut());
     expect(await tokens.readAccessToken(), isNull);
   });
+
+  test('FastAPI style: access_token only, user fetched from /me', () async {
+    server.routes['/v1/auth/login'] = (
+      200,
+      {'access_token': 'jwt', 'token_type': 'bearer'},
+    );
+    server.routes['/v1/auth/me'] = (200, sara.toJson());
+    final auth = build();
+
+    final result = await auth.signIn(email: 'sara@example.com', password: 'x');
+
+    expect(result.valueOrNull, sara);
+    expect(await tokens.readAccessToken(), 'jwt');
+    expect(server.calls, ['POST /v1/auth/login', 'GET /v1/auth/me']);
+  });
 }

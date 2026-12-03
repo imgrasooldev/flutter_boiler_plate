@@ -199,7 +199,7 @@ Full explanation: [docs/architecture.md](docs/architecture.md).
 |---|:-:|---|
 | [`kit_core`](packages/kit_core) | ❌ | `Result<T>` (`Ok`/`Err`), sealed `Failure` hierarchy, `AppConfig` from `--dart-define-from-file`, `DataMode`, `Clock`, UUID v7 `IdGenerator`, redacting `AppLogger`, `TokenStore` |
 | [`kit_sync`](packages/kit_sync) | ❌ | `SyncEngine` (push → pull, single-flight, auto-sync), `OutboxStore`, `ChangeRecorder`, `ConflictPolicy` (`ClientWinsWhilePending`, `LastWriteWins`, `ServerWins`), `RetryPolicy` with jitter |
-| [`kit_network`](packages/kit_network) | ❌ | `ApiClient` (typed `get/post/put/delete` → `Result`), `mapDioError` (incl. Laravel 422 field errors), `AuthInterceptor`, `HttpSyncTransport` |
+| [`kit_network`](packages/kit_network) | ❌ | `ApiClient` (typed `get/post/put/delete` → `Result`), `mapDioError` (Laravel, FastAPI, Django field errors), `readPage`, `AuthInterceptor`, `HttpSyncTransport` |
 | [`kit_data`](packages/kit_data) | ✅ | `openAppDatabase` (mobile, desktop, web), `SyncColumns` table mixin, `DriftOutboxStore`, `DriftCursorStore`, `PreferencesStore`, `SecureTokenStore` |
 | [`kit_ui`](packages/kit_ui) | ✅ | `Space`/`Corners`/`WindowSize` tokens, `AppTheme` from one seed color, `AppButton` (loading lock), `AppTextField`, `LoadingView`/`EmptyView`/`ErrorView`, `confirm()` dialog, `context.colors/text/showMessage` |
 | [`kit_app`](packages/kit_app) | ✅ | `FeatureModule` contract, `ShellDestination`, `bootstrap()` with global error capture, `AppBlocObserver` |
@@ -379,7 +379,11 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 | [Adding a feature](docs/new-feature.md) | Every new screen or entity |
 | [State management](docs/state-management.md) | Writing a Bloc or Cubit |
 | [Database](docs/database.md) | Adding tables, migrations, web support |
-| [App services](docs/app-services.md) | Sign-in, onboarding, offline banner, remote config, force update, backup |
+| [App services](docs/app-services.md) | Sign-in, onboarding, offline banner, remote config, force update, backup, app lock, paging |
+| [Backend contract](docs/backend-contract.md) | Writing the server — Laravel, FastAPI, Django or anything else |
+| [Notifications](docs/notifications.md) | Local reminders, adding FCM / OneSignal push |
+| [Background sync](docs/background-sync.md) | Hybrid apps syncing while closed |
+| [Operations](docs/operations.md) | Environments, icons, versions, signing, CI/CD, crash reporting |
 | [Sync protocol](docs/sync-protocol.md) | Building the backend for hybrid apps |
 | [Testing](docs/testing.md) | Writing repository, bloc and widget tests |
 | [Design system](docs/design-system.md) | Building UI, theming, re-branding |
@@ -394,14 +398,16 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 - [x] Core architecture, DI, routing, theme, localisation
 - [x] Offline / online / hybrid data modes with sync engine
 - [x] Feature generator (Mason) and CI
-- [ ] Laravel sync backend starter (`/v1/sync/push`, `/v1/sync/pull`)
+- [x] Backend-agnostic API layer (Laravel, FastAPI, Django error and paging formats)
+- [x] App lock, local notifications, push interface, background sync
+- [x] Paging helpers, crash-reporter hook
+- [x] App icons / splash script, env-based app ids, version bump, release CI
+- [x] Integration test on an Android emulator in CI
 - [x] Backup & restore (export/import with schema-version checks)
 - [x] Sign-in with route guard, offline banner, sync on reconnect
 - [x] Remote config, feature flags, forced / optional update
 - [x] Onboarding module and screen analytics
-- [ ] Local notifications & reminders module
 - [ ] In-app purchases / entitlements module (`kit_billing`)
-- [ ] App-icon / splash generator script
 
 ---
 

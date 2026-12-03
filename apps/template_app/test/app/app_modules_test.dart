@@ -14,12 +14,21 @@ void main() {
       'notes',
       'settings',
       'backup',
+      'app_lock',
+      'notifications',
     ]);
   });
 
   test('online and hybrid: sign-in guard, no file backup', () {
     for (final mode in [DataMode.online, DataMode.hybrid]) {
-      expect(active(mode), ['onboarding', 'auth', 'notes', 'settings']);
+      expect(active(mode), [
+        'onboarding',
+        'auth',
+        'notes',
+        'settings',
+        'app_lock',
+        'notifications',
+      ]);
     }
   });
 }

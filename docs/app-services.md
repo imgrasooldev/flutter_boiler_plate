@@ -14,6 +14,8 @@ const List<FeatureModule> appModules = [
   NotesModule(),      // every mode
   SettingsModule(),   // every mode
   BackupModule(),     // offline only
+  AppLockModule(),    // every mode
+  NotificationsModule(), // every mode
 ];
 ```
 
@@ -33,6 +35,11 @@ an offline app, an online app or a hybrid app with no `if`s scattered around.
 | Force / soft update   | never shows              | ✓                           | ✓                                     |
 | Screen analytics      | ✓                        | ✓                           | ✓                                     |
 | Backup & restore file | ✓                        | — (server has the data)     | — (would fight with sync)             |
+| App lock (biometric)  | ✓                        | ✓                           | ✓                                     |
+| Local notifications   | ✓                        | ✓                           | ✓                                     |
+| Push (adapter)        | —                        | ✓                           | ✓                                     |
+| Background sync       | —                        | —                           | ✓ (Android, iOS)                      |
+| Crash reporting       | ✓ (adapter)              | ✓ (adapter)                 | ✓ (adapter)                           |
 
 ## Module hooks
 
@@ -46,19 +53,16 @@ overrides what it needs:
 | `redirect(di)`             | Route guard. Guards run in module order; first answer wins |
 | `routerRefresh(di)`        | Stream that makes the router re-check its guards           |
 | `settingsSections(di)`     | Tiles on the Settings screen, without Settings importing you |
+| `wrapApp(di, child)`       | Cover every screen (the app lock does this)                |
 
 `/` always means "the first tab", so a guard can send people home without
 knowing which feature that is.
 
 ## Sign-in (`AuthModule`)
 
-Token auth in the Laravel Sanctum shape:
-
-| Call                   | Body                                 | Answer                        |
-|------------------------|--------------------------------------|-------------------------------|
-| `POST /v1/auth/login`  | `{email, password, device_name}`     | `{token, user}` (or in `data`) |
-| `GET /v1/auth/me`      | —                                    | `{user}`                      |
-| `POST /v1/auth/logout` | —                                    | `204`                         |
+Bearer-token auth that works with any backend (Laravel Sanctum, FastAPI +
+JWT, Django REST…). Exact request/response shapes are in
+[Backend contract](backend-contract.md#sign-in).
 
 * The token goes to the keychain (`SecureTokenStore`), the user to
   preferences. On the next start the session is restored **without the
@@ -121,3 +125,55 @@ For offline apps the phone is the only copy of the data, so Settings gets
 version, and restores in **one transaction** — a broken file changes
 nothing. Backups from a newer app version are refused. Internal `kit_*`
 tables (outbox, cursors) are never exported.
+
+## App lock (`AppLockModule`)
+
+Off until the user switches it on in Settings → Security (turning it on asks
+for a fingerprint first, so nobody locks themselves out). Then the app locks
+on start and after 30 seconds in the background. The app underneath stays
+alive — no lost drafts. Device PIN works as a fallback. Devices without a
+lock see a short note instead of the switch.
+
+## Notifications
+
+`Notifier` (kit_core) is registered for every app; `LocalNotifier` on
+Android / iOS / macOS, `NoopNotifier` elsewhere. Any feature can:
+
+```dart
+await notifier.schedule(
+  id: note.id.hashCode,
+  at: reminderTime,
+  title: note.title,
+  payload: '/notes/${note.id}', // tapping opens this page
+);
+```
+
+Push is an interface (`PushMessaging`); see [Notifications](notifications.md).
+
+## Background sync (hybrid)
+
+`BackgroundSync.schedule(config)` registers an hourly, network-only job
+(WorkManager on Android, BGTaskScheduler on iOS). It builds the same DI graph
+in a background isolate, runs one `SyncEngine.sync()`, and closes the
+database. Details: [Background sync](background-sync.md).
+
+## Long lists
+
+```dart
+// A cubit for any server list…
+PagedCubit<Order>((cursor) => api.get(
+  '/v1/orders',
+  query: {'cursor': ?cursor},
+  decode: (json) => readPage(json, Order.fromJson),
+));
+
+// …and a list that loads the next page as you scroll.
+PagedListView(
+  items: state.items,
+  hasMore: state.hasMore,
+  isLoading: state.isLoading,
+  errorText: state.failure?.localized(l10n),
+  onLoadMore: cubit.loadMore,
+  itemBuilder: (context, order) => OrderTile(order),
+);
+```

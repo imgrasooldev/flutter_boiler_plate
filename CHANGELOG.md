@@ -3,6 +3,21 @@
 All notable changes to this kit. Format: [Keep a Changelog](https://keepachangelog.com);
 packages follow [semver](https://semver.org).
 
+## [0.3.0] — 2026-12-04
+
+### Added
+
+- Backend-agnostic networking: validation errors from Laravel, FastAPI/Pydantic, Django REST and plain formats; `readMessage`, `unwrapData`/`unwrapObject`, `readPage` (cursor paging for all three); 400-with-fields → `ValidationFailure`.
+- Auth works with `token` or `access_token`, fetches `me` when login returns no user; paths in `AuthEndpoints`.
+- `kit_core` — `Notifier` (+ `NoopNotifier`, `FakeNotifier`), `PushMessaging`, `CrashReporter`, `PageResult`/`PageFetcher`.
+- `kit_app` — `LocalNotifier`, `PagedCubit`, `FeatureModule.wrapApp`, `ActiveModules`.
+- `kit_ui` — `PagedListView`.
+- `template_app` — app lock (biometric/PIN), notifications settings, notification taps open routes, background sync (WorkManager / BGTaskScheduler), env-based Android app id + name, release signing via `key.properties`, generated icons and splash.
+- Tests: login page, onboarding guard, update gate, app lock, full-app flow, error formats, paging; `integration_test/` for devices.
+- Tooling: `melos run brand`, `melos run version:bump`, `tool/brand_splash.dart`, `tool/bump_version.dart`.
+- CI: APK + web builds; `integration.yaml` (Android emulator); `release.yaml` (tag → AAB, APK, web, unsigned iOS → GitHub release).
+- Docs: backend contract, notifications, background sync, operations.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added

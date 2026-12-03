@@ -7,4 +7,6 @@ export 'src/bootstrap.dart';
 export 'src/feature_module.dart';
 export 'src/navigation/analytics_route_observer.dart';
 export 'src/navigation/router_refresh.dart';
+export 'src/paging/paged_cubit.dart';
 export 'src/platform/connectivity_plus_monitor.dart';
+export 'src/platform/local_notifier.dart';

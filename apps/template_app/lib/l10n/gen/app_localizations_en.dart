@@ -294,4 +294,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateLater => 'Later';
+
+  @override
+  String get settingsSecurity => 'Security';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get appLockSwitch => 'Lock with fingerprint or face';
+
+  @override
+  String get appLockHint =>
+      'Ask to unlock when the app opens or returns after 30 seconds.';
+
+  @override
+  String get appLockUnavailable =>
+      'This device has no fingerprint, face or PIN lock.';
+
+  @override
+  String get appLockTitle => 'App locked';
+
+  @override
+  String get appLockUnlock => 'Unlock';
+
+  @override
+  String get appLockReason => 'Unlock to continue';
+
+  @override
+  String get notificationsAllow => 'Allow notifications';
+
+  @override
+  String get notificationsAllowed => 'Notifications are on';
+
+  @override
+  String get notificationsDenied =>
+      'Notifications are off. You can turn them on in system settings.';
+
+  @override
+  String get notificationsTest => 'Send a test reminder';
+
+  @override
+  String get notificationsTestHint =>
+      'Arrives in 5 seconds, even if you close the app.';
+
+  @override
+  String get notificationsTestScheduled =>
+      'Reminder set for 5 seconds from now';
+
+  @override
+  String get notificationsTestTitle => 'It works!';
+
+  @override
+  String get notificationsTestBody => 'Tap to open Settings.';
 }

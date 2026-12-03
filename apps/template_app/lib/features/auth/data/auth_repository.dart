@@ -7,13 +7,30 @@ import 'package:kit_network/kit_network.dart';
 import '../domain/auth_state.dart';
 import '../domain/user.dart';
 
-/// Token sign-in against a Laravel Sanctum–style API:
+/// Where the auth calls go. Change the paths to match your backend.
+class AuthEndpoints {
+  const new({
+    this.login = '/v1/auth/login',
+    this.me = '/v1/auth/me',
+    this.logout = '/v1/auth/logout',
+  });
+
+  final String login;
+  final String me;
+  final String logout;
+}
+
+/// Bearer-token sign-in that works with any backend (Laravel Sanctum,
+/// FastAPI + JWT, Django REST, Node…):
 ///
-/// | Call                    | Request                              | Response        |
-/// |-------------------------|--------------------------------------|-----------------|
-/// | `POST /v1/auth/login`   | `{email, password, device_name}`     | `{token, user}` |
-/// | `GET  /v1/auth/me`      | —                                    | `{user}`        |
-/// | `POST /v1/auth/logout`  | —                                    | `204`           |
+/// | Call           | Request                          | Response                              |
+/// |----------------|----------------------------------|---------------------------------------|
+/// | `POST login`   | `{email, password, device_name}` | `{token or access_token, user?}`      |
+/// | `GET  me`      | —                                | `{user}` or the user object itself    |
+/// | `POST logout`  | —                                | anything (best effort)                |
+///
+/// A `{"data": …}` envelope is accepted everywhere. If the login answer has
+/// no `user`, it is fetched from `me` right after.
 ///
 /// The user is cached next to the token, so a signed-in person can open the
 /// app with no connection (hybrid mode keeps working offline). A 401 from
@@ -25,6 +42,7 @@ class AuthRepository {
     required this._prefs,
     required SessionExpiry expiry,
     required this._deviceName,
+    this._endpoints = const AuthEndpoints(),
   }) {
     _expirySubscription = expiry.stream.listen((_) => unawaited(signOut()));
   }
@@ -35,6 +53,7 @@ class AuthRepository {
   final TokenStore _tokens;
   final PreferencesStore _prefs;
   final String _deviceName;
+  final AuthEndpoints _endpoints;
   late final StreamSubscription<void> _expirySubscription;
 
   final _changes = StreamController<AuthState>.broadcast();
@@ -65,30 +84,32 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    final result = await _api.post(
-      '/v1/auth/login',
+    final login = await _api.post(
+      _endpoints.login,
       body: {'email': email, 'password': password, 'device_name': _deviceName},
-      decode: (json) => _LoginResponse.fromJson(json! as Map),
+      decode: _LoginResponse.fromJson,
     );
-    switch (result) {
-      case Ok(value: final login):
-        await _tokens.writeAccessToken(login.token);
-        await _saveUser(login.user);
-        return Result.ok(login.user);
-      case Err(:final failure):
-        return Result.err(failure);
+    if (login case Err(:final failure)) return Result.err(failure);
+    final response = login.valueOrNull!;
+    await _tokens.writeAccessToken(response.token);
+
+    final user = response.user != null
+        ? Result.ok(response.user!)
+        : await _fetchMe();
+    switch (user) {
+      case Ok(value: final user):
+        await _saveUser(user);
+      case Err():
+        await _tokens.clear();
     }
+    return user;
   }
 
   /// Refreshes the profile when online. Failures are ignored: the cached
   /// user is still valid, and a 401 already signs out on its own.
   Future<void> refreshProfile() async {
     if (_state is! SignedIn) return;
-    final result = await _api.get(
-      '/v1/auth/me',
-      decode: (json) => User.fromJson(_unwrap(json! as Map, 'user')),
-    );
-    if (result case Ok(value: final user) when _state is SignedIn) {
+    if (await _fetchMe() case Ok(value: final user) when _state is SignedIn) {
       await _saveUser(user);
     }
   }
@@ -99,8 +120,11 @@ class AuthRepository {
     if (_state is SignedOut) return;
     final hadToken = await _tokens.readAccessToken() != null;
     await _clear();
-    if (hadToken) unawaited(_api.post('/v1/auth/logout', decode: (_) {}));
+    if (hadToken) unawaited(_api.post(_endpoints.logout, decode: (_) {}));
   }
+
+  Future<Result<User>> _fetchMe() =>
+      _api.get(_endpoints.me, decode: (json) => User.fromJson(_user(json)));
 
   Future<void> dispose() async {
     await _expirySubscription.cancel();
@@ -125,23 +149,30 @@ class AuthRepository {
   }
 }
 
-/// Laravel resources often wrap payloads in `{"data": …}`; accept both.
-Map<String, Object?> _unwrap(Map<dynamic, dynamic> json, String key) {
-  final body = (json['data'] as Map? ?? json).cast<String, Object?>();
-  return ((body[key] as Map?) ?? body).cast<String, Object?>();
+/// The user object, whether it comes bare, as `{user: …}` or in `data`.
+Map<String, Object?> _user(Object? json) {
+  final body = unwrapObject(json);
+  return switch (body['user']) {
+    final Map<Object?, Object?> user => user.cast<String, Object?>(),
+    _ => body,
+  };
 }
 
 class _LoginResponse {
   const new(this.token, this.user);
 
-  factory fromJson(Map<dynamic, dynamic> json) {
-    final body = (json['data'] as Map? ?? json).cast<String, Object?>();
+  factory fromJson(Object? json) {
+    final body = unwrapObject(json);
+    final token = body['token'] ?? body['access_token'];
+    if (token is! String) {
+      throw const FormatException('login response has no token');
+    }
     return _LoginResponse(
-      body['token']! as String,
-      User.fromJson(_unwrap(body, 'user')),
+      token,
+      body['user'] is Map ? User.fromJson(_user(body)) : null,
     );
   }
 
   final String token;
-  final User user;
+  final User? user;
 }

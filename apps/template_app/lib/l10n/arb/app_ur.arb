@@ -90,5 +90,22 @@
   "updateRequiredMessage": "یہ ورژن اب نہیں چلتا۔ جاری رکھنے کے لیے اپ ڈیٹ کریں۔",
   "updateNow": "اپ ڈیٹ",
   "updateAvailable": "نیا ورژن آ گیا ہے",
-  "updateLater": "بعد میں"
+  "updateLater": "بعد میں",
+
+  "settingsSecurity": "حفاظت",
+  "settingsNotifications": "اطلاعات",
+  "appLockSwitch": "فنگر پرنٹ یا چہرے سے لاک",
+  "appLockHint": "ایپ کھلنے پر یا 30 سیکنڈ بعد واپس آنے پر ان لاک مانگیں۔",
+  "appLockUnavailable": "اس ڈیوائس پر فنگر پرنٹ، چہرہ یا پن لاک نہیں ہے۔",
+  "appLockTitle": "ایپ لاک ہے",
+  "appLockUnlock": "ان لاک کریں",
+  "appLockReason": "جاری رکھنے کے لیے ان لاک کریں",
+  "notificationsAllow": "اطلاعات کی اجازت دیں",
+  "notificationsAllowed": "اطلاعات آن ہیں",
+  "notificationsDenied": "اطلاعات بند ہیں۔ سسٹم سیٹنگز سے آن کر سکتے ہیں۔",
+  "notificationsTest": "آزمائشی یاد دہانی بھیجیں",
+  "notificationsTestHint": "5 سیکنڈ میں آئے گی، چاہے ایپ بند کر دیں۔",
+  "notificationsTestScheduled": "یاد دہانی 5 سیکنڈ بعد کے لیے لگ گئی",
+  "notificationsTestTitle": "کام کر رہا ہے!",
+  "notificationsTestBody": "سیٹنگز کھولنے کے لیے ٹیپ کریں۔"
 }

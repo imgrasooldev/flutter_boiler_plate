@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,8 +38,9 @@ class App extends StatelessWidget {
   );
 }
 
-/// App-wide layers above every page: forced/optional update, then the
-/// offline strip (only when the app talks to a server).
+/// App-wide layers above every page, outermost first: forced/optional
+/// update, module wrappers (app lock…), then the offline strip (only when
+/// the app talks to a server).
 class _AppFrame extends StatelessWidget {
   const new({required this.child});
 
@@ -57,6 +59,10 @@ class _AppFrame extends StatelessWidget {
           )
         : child;
 
-    return UpdateGate(config: di(), installed: di(), child: page);
+    return UpdateGate(
+      config: di(),
+      installed: di(),
+      child: di<ActiveModules>().wrap(di, page),
+    );
   }
 }
