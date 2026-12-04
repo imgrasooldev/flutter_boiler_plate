@@ -1,0 +1,13 @@
+{
+  "APP_NAME": "Flutter Kit Mock",
+  "APP_ENV": "development",
+  "DATA_MODE": "hybrid",
+  "API_BASE_URL": "",
+  "MOCK_SERVER": true,
+  "APP_ID_SUFFIX": ".dev",
+  "PRIVACY_POLICY_URL": "https://example.com/privacy",
+  "TERMS_URL": "https://example.com/terms",
+  "ENCRYPT_DATABASE": false,
+  "DEEP_LINK_HOST": "example.com",
+  "APP_STORE_ID": ""
+}

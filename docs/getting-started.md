@@ -20,7 +20,7 @@ dart pub global activate mason_cli
 
 ```bash
 fvm use               # or skip if your global Flutter is 3.50+
-flutter pub get       # resolves all 7 workspace packages at once
+flutter pub get       # resolves all 8 workspace packages at once
 mason get             # registers the bricks
 ```
 
@@ -30,6 +30,9 @@ mason get             # registers the bricks
 cd apps/template_app
 flutter run --dart-define-from-file=env/dev.json
 ```
+
+No backend yet? `env/mock.json` runs the hybrid app (sign-in, sync) against
+the built-in mock server — see [Developer tools](developer-tools.md).
 
 VS Code users: open the repo root and pick **App · dev** or **App · staging
 (hybrid)** from the Run panel — `.vscode/launch.json` is included.

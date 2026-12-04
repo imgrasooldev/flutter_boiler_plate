@@ -3,6 +3,7 @@
   "APP_ENV": "development",
   "DATA_MODE": "offline",
   "API_BASE_URL": "",
+  "MOCK_SERVER": false,
   "APP_ID_SUFFIX": ".dev",
   "PRIVACY_POLICY_URL": "https://example.com/privacy",
   "TERMS_URL": "https://example.com/terms",

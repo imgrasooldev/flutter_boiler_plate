@@ -8,6 +8,8 @@ void main() {
     for (final module in resolveModules(appModules, mode)) module.name,
   ];
 
+  // Tests run without APP_ENV, like a development build, so the developer
+  // menu is in; `APP_ENV=production` builds leave it out.
   test('offline: no sign-in, backup instead', () {
     expect(active(DataMode.offline), [
       'onboarding',
@@ -18,6 +20,7 @@ void main() {
       'notifications',
       'review',
       'about',
+      'debug',
     ]);
   });
 
@@ -32,6 +35,7 @@ void main() {
         'notifications',
         'review',
         'about',
+        'debug',
       ]);
     }
   });

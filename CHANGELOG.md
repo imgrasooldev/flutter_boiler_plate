@@ -3,6 +3,20 @@
 All notable changes to this kit. Format: [Keep a Changelog](https://keepachangelog.com);
 packages follow [semver](https://semver.org).
 
+## [0.5.0] — 2026-12-05
+
+### Added
+
+- **Mock server** — `MockBackend` (kit_network): the whole backend contract in memory (auth, app config, sync push/pull, REST for any resource), saved between runs, slow / flaky modes, custom handlers. `MOCK_SERVER` in env files, `env/mock.json`, `AppConfig.useMockServer` (never in production).
+- **Developer menu** (`DebugModule`, development and staging only): build facts, server switch (`ServerOverride`, applied on next start), mock-server controls, network log (`NetworkLog`, `NetworkLogInterceptor` — no bodies), sync status and "sync now", remote-config flags, test notification and crash report.
+- **Widget catalog** — `apps/catalog` (Widgetbook): every kit_ui widget and token with knobs, light/dark, text scale; a test renders every use case.
+- `configureDependencies(tokens:)` for tests; full-app test of the hybrid flow against the mock server.
+- Docs: developer tools.
+
+### Fixed
+
+- Online and hybrid apps showed "Page not found" on first launch: the onboarding and sign-in guards sent each other back and forth. A guard that answers with the current page now means "stay here".
+
 ## [0.4.0] — 2026-12-05
 
 ### Added

@@ -4,6 +4,7 @@ import '../features/about/about_module.dart';
 import '../features/app_lock/app_lock_module.dart';
 import '../features/auth/auth_module.dart';
 import '../features/backup/backup_module.dart';
+import '../features/debug/debug_module.dart';
 import '../features/notes/notes_module.dart';
 import '../features/notifications/notifications_module.dart';
 import '../features/onboarding/onboarding_module.dart';
@@ -31,4 +32,9 @@ const List<FeatureModule> appModules = [
   NotificationsModule(),
   ReviewModule(),
   AboutModule(),
+  // Developer menu: development and staging builds only, so production
+  // builds do not even contain its code.
+  if (!_isProduction) DebugModule(),
 ];
+
+const _isProduction = String.fromEnvironment('APP_ENV') == 'production';

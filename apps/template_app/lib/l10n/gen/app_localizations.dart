@@ -829,6 +829,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get permissionOpenSettings;
+
+  /// No description provided for @debugMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer menu'**
+  String get debugMenu;
+
+  /// No description provided for @debugMenuHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Server, network log, sync and test tools. Not in production builds.'**
+  String get debugMenuHint;
+
+  /// No description provided for @debugBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get debugBuild;
+
+  /// No description provided for @debugEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment'**
+  String get debugEnvironment;
+
+  /// No description provided for @debugDataMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Data mode'**
+  String get debugDataMode;
+
+  /// No description provided for @debugServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get debugServer;
+
+  /// No description provided for @debugBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'API base URL'**
+  String get debugBaseUrl;
+
+  /// No description provided for @debugBaseUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty = the env file\'s value'**
+  String get debugBaseUrlHint;
+
+  /// No description provided for @debugMockServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock server'**
+  String get debugMockServer;
+
+  /// No description provided for @debugMockServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer every request from memory, no backend needed'**
+  String get debugMockServerHint;
+
+  /// No description provided for @debugSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get debugSave;
+
+  /// No description provided for @debugReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get debugReset;
+
+  /// No description provided for @debugRestartToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Restart the app to apply.'**
+  String get debugRestartToApply;
+
+  /// No description provided for @debugSlowNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow network (2 s)'**
+  String get debugSlowNetwork;
+
+  /// No description provided for @debugFlakyNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaky network (30% fail)'**
+  String get debugFlakyNetwork;
+
+  /// No description provided for @debugClearMockData.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear mock server data'**
+  String get debugClearMockData;
+
+  /// No description provided for @debugCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared'**
+  String get debugCleared;
+
+  /// No description provided for @debugNetworkLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Network log'**
+  String get debugNetworkLog;
+
+  /// No description provided for @debugRequestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} requests'**
+  String debugRequestCount(int count);
+
+  /// No description provided for @debugNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet'**
+  String get debugNoRequests;
+
+  /// No description provided for @debugClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get debugClear;
+
+  /// No description provided for @debugSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get debugSync;
+
+  /// No description provided for @debugPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get debugPending;
+
+  /// No description provided for @debugLastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced'**
+  String get debugLastSynced;
+
+  /// No description provided for @debugNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get debugNever;
+
+  /// No description provided for @debugSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get debugSyncNow;
+
+  /// No description provided for @debugFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote config'**
+  String get debugFlags;
+
+  /// No description provided for @debugNoFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'No flags'**
+  String get debugNoFlags;
+
+  /// No description provided for @debugRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get debugRefresh;
+
+  /// No description provided for @debugTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get debugTools;
+
+  /// No description provided for @debugTestNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a test notification'**
+  String get debugTestNotification;
+
+  /// No description provided for @debugTestCrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test crash report'**
+  String get debugTestCrash;
+
+  /// No description provided for @debugTestCrashSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test crash report sent (if crash reports are on)'**
+  String get debugTestCrashSent;
 }
 
 class _AppLocalizationsDelegate

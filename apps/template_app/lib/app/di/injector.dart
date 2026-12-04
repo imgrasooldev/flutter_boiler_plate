@@ -12,6 +12,7 @@ import 'package:kit_sync/kit_sync.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../database/app_database.dart';
+import '../mock/mock_server.dart';
 import '../router/app_router.dart';
 
 /// The service locator. Only the composition root (this folder) and module
@@ -34,27 +35,39 @@ final GetIt di = GetIt.instance;
 /// server, backup only without one.
 ///
 /// Tests pass their own [database], [preferences], [connectivity],
-/// [notifier] and [installedVersion] so no platform plugin is touched.
+/// [notifier], [tokens] and [installedVersion] so no platform plugin is
+/// touched.
 /// A [background] run (see `background_sync.dart`) wires the same graph but
 /// starts no timers, listeners or network refreshes.
 Future<List<FeatureModule>> configureDependencies(
-  AppConfig config,
+  AppConfig envConfig,
   List<FeatureModule> allModules, {
   AppDatabase? database,
   PreferencesStore? preferences,
   ConnectivityMonitor? connectivity,
   Notifier? notifier,
+  TokenStore? tokens,
   CrashReporter? crashReporter,
   AppVersion? installedVersion,
   bool background = false,
 }) async {
+  final prefs = preferences ?? SharedPreferencesStore();
+  // Debug menu → Server (development and staging builds only).
+  final config = envConfig.isProduction
+      ? envConfig
+      : (await ServerOverride.load(prefs)).applyTo(envConfig);
   final modules = resolveModules(allModules, config.dataMode);
 
   final databaseKey = database == null && config.encryptDatabase && !kIsWeb
       ? await DatabaseKey.obtain()
       : null;
-  _registerCore(config, database, databaseKey, preferences, connectivity);
-  if (config.dataMode.needsServer) _registerNetwork(config);
+  _registerCore(config, database, databaseKey, prefs, connectivity);
+  if (config.dataMode.needsServer) {
+    if (config.useMockServer) {
+      di.registerSingleton(await openMockBackend(prefs));
+    }
+    _registerNetwork(config, tokens);
+  }
   _registerChangeTracking(config, modules);
   _registerRemoteConfig(config);
   di
@@ -105,7 +118,7 @@ void _registerCore(
   AppConfig config,
   AppDatabase? database,
   String? databaseKey,
-  PreferencesStore? preferences,
+  PreferencesStore preferences,
   ConnectivityMonitor? connectivity,
 ) {
   final logger = ConsoleLogger(
@@ -134,9 +147,7 @@ void _registerCore(
               ? ConnectivityPlusMonitor()
               : const AlwaysOnline()),
     )
-    ..registerLazySingleton<PreferencesStore>(
-      () => preferences ?? SharedPreferencesStore(),
-    )
+    ..registerSingleton<PreferencesStore>(preferences)
     ..registerLazySingleton<AppDatabase>(
       () =>
           database ??
@@ -145,11 +156,11 @@ void _registerCore(
     );
 }
 
-void _registerNetwork(AppConfig config) {
+void _registerNetwork(AppConfig config, TokenStore? tokens) {
   final expiry = SessionExpiry();
   di
     ..registerSingleton(expiry, dispose: (e) => e.dispose())
-    ..registerLazySingleton<TokenStore>(SecureTokenStore.new)
+    ..registerLazySingleton<TokenStore>(() => tokens ?? SecureTokenStore())
     ..registerLazySingleton(
       () => ApiClient.create(
         baseUrl: config.apiBaseUrl!,
@@ -164,6 +175,12 @@ void _registerNetwork(AppConfig config) {
         },
         // Still 401 after that → the auth feature signs the user out.
         onUnauthorized: expiry.notify,
+        // MOCK_SERVER: answers come from memory, nothing leaves the device.
+        httpAdapter: di.isRegistered<MockBackend>() ? di<MockBackend>() : null,
+        // Present only when the debug module is in the app.
+        extraInterceptors: [
+          if (di.isRegistered<NetworkLog>()) NetworkLogInterceptor(di()),
+        ],
       ),
     );
 }

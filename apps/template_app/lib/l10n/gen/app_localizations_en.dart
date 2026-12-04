@@ -415,4 +415,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionOpenSettings => 'Open settings';
+
+  @override
+  String get debugMenu => 'Developer menu';
+
+  @override
+  String get debugMenuHint =>
+      'Server, network log, sync and test tools. Not in production builds.';
+
+  @override
+  String get debugBuild => 'Build';
+
+  @override
+  String get debugEnvironment => 'Environment';
+
+  @override
+  String get debugDataMode => 'Data mode';
+
+  @override
+  String get debugServer => 'Server';
+
+  @override
+  String get debugBaseUrl => 'API base URL';
+
+  @override
+  String get debugBaseUrlHint => 'Empty = the env file\'s value';
+
+  @override
+  String get debugMockServer => 'Mock server';
+
+  @override
+  String get debugMockServerHint =>
+      'Answer every request from memory, no backend needed';
+
+  @override
+  String get debugSave => 'Save';
+
+  @override
+  String get debugReset => 'Reset';
+
+  @override
+  String get debugRestartToApply => 'Saved. Restart the app to apply.';
+
+  @override
+  String get debugSlowNetwork => 'Slow network (2 s)';
+
+  @override
+  String get debugFlakyNetwork => 'Flaky network (30% fail)';
+
+  @override
+  String get debugClearMockData => 'Clear mock server data';
+
+  @override
+  String get debugCleared => 'Cleared';
+
+  @override
+  String get debugNetworkLog => 'Network log';
+
+  @override
+  String debugRequestCount(int count) {
+    return '$count requests';
+  }
+
+  @override
+  String get debugNoRequests => 'No requests yet';
+
+  @override
+  String get debugClear => 'Clear';
+
+  @override
+  String get debugSync => 'Sync';
+
+  @override
+  String get debugPending => 'Waiting to sync';
+
+  @override
+  String get debugLastSynced => 'Last synced';
+
+  @override
+  String get debugNever => 'Never';
+
+  @override
+  String get debugSyncNow => 'Sync now';
+
+  @override
+  String get debugFlags => 'Remote config';
+
+  @override
+  String get debugNoFlags => 'No flags';
+
+  @override
+  String get debugRefresh => 'Refresh';
+
+  @override
+  String get debugTools => 'Tools';
+
+  @override
+  String get debugTestNotification => 'Show a test notification';
+
+  @override
+  String get debugTestCrash => 'Send a test crash report';
+
+  @override
+  String get debugTestCrashSent =>
+      'Test crash report sent (if crash reports are on)';
 }

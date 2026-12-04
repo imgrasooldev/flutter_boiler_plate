@@ -10,7 +10,9 @@ import 'home_shell.dart';
 /// * every module with a destination becomes a tab (each keeps its own back
 ///   stack); every other route is a full-screen page on top;
 /// * module guards run in module order — onboarding, then sign-in — and the
-///   first one that answers decides;
+///   first one that answers decides. A guard that answers with the current
+///   page means "stay here": later guards do not run (onboarding uses this
+///   so sign-in does not pull people off the welcome page);
 /// * `/` always means "the first tab", so guards can send people home
 ///   without knowing which feature that is.
 GoRouter buildRouter(GetIt di, List<FeatureModule> modules) {

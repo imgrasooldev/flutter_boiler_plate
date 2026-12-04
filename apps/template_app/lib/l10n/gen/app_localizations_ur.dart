@@ -415,4 +415,109 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get permissionOpenSettings => 'سیٹنگز کھولیں';
+
+  @override
+  String get debugMenu => 'ڈیولپر مینو';
+
+  @override
+  String get debugMenuHint =>
+      'سرور، نیٹ ورک لاگ، سنک اور ٹیسٹ ٹولز۔ پروڈکشن بلڈ میں نہیں۔';
+
+  @override
+  String get debugBuild => 'بلڈ';
+
+  @override
+  String get debugEnvironment => 'انوائرنمنٹ';
+
+  @override
+  String get debugDataMode => 'ڈیٹا موڈ';
+
+  @override
+  String get debugServer => 'سرور';
+
+  @override
+  String get debugBaseUrl => 'API بیس URL';
+
+  @override
+  String get debugBaseUrlHint => 'خالی = env فائل والا';
+
+  @override
+  String get debugMockServer => 'موک سرور';
+
+  @override
+  String get debugMockServerHint =>
+      'ہر درخواست کا جواب میموری سے، بیک اینڈ کی ضرورت نہیں';
+
+  @override
+  String get debugSave => 'محفوظ کریں';
+
+  @override
+  String get debugReset => 'ری سیٹ';
+
+  @override
+  String get debugRestartToApply =>
+      'محفوظ ہو گیا۔ لاگو کرنے کے لیے ایپ دوبارہ کھولیں۔';
+
+  @override
+  String get debugSlowNetwork => 'سست نیٹ ورک (2 سیکنڈ)';
+
+  @override
+  String get debugFlakyNetwork => 'کمزور نیٹ ورک (30% ناکام)';
+
+  @override
+  String get debugClearMockData => 'موک سرور کا ڈیٹا صاف کریں';
+
+  @override
+  String get debugCleared => 'صاف ہو گیا';
+
+  @override
+  String get debugNetworkLog => 'نیٹ ورک لاگ';
+
+  @override
+  String debugRequestCount(int count) {
+    return '$count درخواستیں';
+  }
+
+  @override
+  String get debugNoRequests => 'ابھی کوئی درخواست نہیں';
+
+  @override
+  String get debugClear => 'صاف کریں';
+
+  @override
+  String get debugSync => 'سنک';
+
+  @override
+  String get debugPending => 'سنک کے انتظار میں';
+
+  @override
+  String get debugLastSynced => 'آخری سنک';
+
+  @override
+  String get debugNever => 'کبھی نہیں';
+
+  @override
+  String get debugSyncNow => 'ابھی سنک کریں';
+
+  @override
+  String get debugFlags => 'ریموٹ کنفگ';
+
+  @override
+  String get debugNoFlags => 'کوئی فلیگ نہیں';
+
+  @override
+  String get debugRefresh => 'تازہ کریں';
+
+  @override
+  String get debugTools => 'ٹولز';
+
+  @override
+  String get debugTestNotification => 'ٹیسٹ نوٹیفکیشن دکھائیں';
+
+  @override
+  String get debugTestCrash => 'ٹیسٹ کریش رپورٹ بھیجیں';
+
+  @override
+  String get debugTestCrashSent =>
+      'ٹیسٹ کریش رپورٹ بھیج دی (اگر کریش رپورٹس آن ہیں)';
 }

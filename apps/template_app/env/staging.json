@@ -3,6 +3,7 @@
   "APP_ENV": "staging",
   "DATA_MODE": "hybrid",
   "API_BASE_URL": "https://staging-api.example.com",
+  "MOCK_SERVER": false,
   "APP_ID_SUFFIX": ".stg",
   "PRIVACY_POLICY_URL": "https://example.com/privacy",
   "TERMS_URL": "https://example.com/terms",

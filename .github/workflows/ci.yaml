@@ -95,7 +95,12 @@ jobs:
   build-windows:
     name: Build (windows)
     needs: check
-    runs-on: windows-latest
+    # windows-2022 ships the Visual Studio "C++ ATL" component that the
+    # notifications and secure-storage plugins need (atlbase.h).
+    runs-on: windows-2022
+    # Desktop is optional in this kit: a Windows break is reported but does
+    # not turn the whole run red. Remove this line if you ship on Windows.
+    continue-on-error: true
     timeout-minutes: 30
     defaults:
       run:

@@ -110,6 +110,8 @@ abstract class FeatureModule {
 
   /// Guards navigation (sign-in required, onboarding first…). Redirects of
   /// all modules run in module order; the first non-null answer wins.
+  /// Answer with the current location to keep the user there and stop the
+  /// guards after this one.
   ModuleRedirect? redirect(GetIt di) => null;
 
   /// Emits when [redirect]'s answer may have changed (signed out, onboarding

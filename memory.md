@@ -1,7 +1,7 @@
 # Flutter Kit — memory
 
 Har naye session / developer ke liye: kaam shuru karne se pehle ye parh lein.
-Aakhri update: 2026-12-05 — v0.4.0 (store, security, network, tests, repo files, review, permissions, deep links, billing interface, desktop). Commit hash ke liye `git log -1` dekhein.
+Aakhri update: 2026-12-05 — v0.5.0 (mock server, developer menu, widget catalog; pehle 0.4: store, security, network, tests…). Commit hash ke liye `git log -1` dekhein.
 
 ## Ye kya hai
 - Reusable Flutter boilerplate (monorepo): har nai app isi se shuru hoti hai.
@@ -12,6 +12,7 @@ Aakhri update: 2026-12-05 — v0.4.0 (store, security, network, tests, repo file
 ## Dhaancha
 - `packages/`: kit_core (Result, Failure, config, Notifier, RemoteConfig, paging…, Flutter-free), kit_sync (outbox + SyncEngine), kit_network (Dio ApiClient, error mapping), kit_data (Drift, prefs, secure token, backup), kit_ui (design system), kit_app (FeatureModule, bootstrap, platform adapters).
 - `apps/template_app`: misaal app. Har feature ek `FeatureModule`; poori app = `lib/app/app_modules.dart` ki list.
+- `apps/catalog`: Widgetbook (kit_ui ke saare widgets), `flutter run -d chrome`.
 - Module khud batata hai kis mode mein on: auth sirf online/hybrid, backup sirf offline, baqi har mode.
 - Module hooks: `enabledIn`, `initialize`, `redirect` (route guard), `routerRefresh`, `settingsSections`, `wrapApp`, `syncAdapters`.
 - Naya feature: `mason make feature` + `app_modules.dart` mein ek line.
@@ -34,13 +35,20 @@ Aakhri update: 2026-12-05 — v0.4.0 (store, security, network, tests, repo file
 - Repo: LICENSE MIT, SECURITY.md, PR/issue templates, CODEOWNERS (misaal, commented), Dependabot.
 - Desktop folders (windows/macos/linux) — sirf mobile app ho to delete.
 
+## 0.5 mein aaya
+- Mock server: `MockBackend` (kit_network) poora contract memory mein (auth, app-config, sync, kisi bhi resource ka REST). `env/mock.json` = hybrid + mock, backend ke baghair chalti hai. Login: koi bhi email; password `wrong` = 422.
+- Developer menu (`DebugModule`, sirf dev/staging; production build mein code hi nahi): server badalna (`ServerOverride`, agli dafa khulne par), mock slow/flaky, network log (body nahi), sync, flags, test notification/crash.
+- Widget catalog `apps/catalog` (Widgetbook). Widgetbook `flutter/material` use karta hai — is liye `Widgetbook` + `ThemeAddon<ThemeData>` haath se (material_ui types alag hain).
+- Bug theek: online/hybrid pehli dafa "Page not found" (onboarding aur sign-in guard ek doosre ko bhejte the). Ab guard current page lautaye = "yahin raho".
+- Docs: `docs/developer-tools.md`.
+
 ## Commands
 - Poora check (CI jaisa): `dart run melos run check --no-select`
 - Coverage: `dart run melos run test:coverage --no-select` phir `dart run melos run coverage --no-select`
 - Drift codegen: `dart run build_runner build` (template_app mein); l10n: `flutter gen-l10n`
 - Icon + splash: `dart run melos run brand` (pictures `apps/template_app/assets/brand/`)
 - Version: `dart run melos run version:bump -- patch|minor|major|build`
-- Chalana: `flutter run --dart-define-from-file=env/dev.json` (dev/staging/prod alag app id + naam, saath install)
+- Chalana: `flutter run --dart-define-from-file=env/dev.json` (dev/staging/prod alag app id + naam, saath install); backend ke baghair online/hybrid: `env/mock.json`
 
 ## CI / release
 - `ci.yaml`: format, generated code, analyze, tests, APK + web build, gitleaks.
@@ -63,5 +71,5 @@ Aakhri update: 2026-12-05 — v0.4.0 (store, security, network, tests, repo file
 - App ko asal phone / emulator par chala kar nahi dekha; iOS build check nahi hui (Mac nahi).
 - In-app purchases: sirf interface (`Billing`); `in_app_purchase` adapter + paywall jab koi app beche — store accounts + server verify chahiye.
 - iOS Universal Links opt-in (Associated Domains capability chahiye).
-- macOS / Linux build check nahi hui (Mac/Linux nahi). Windows build CI (`build-windows`) mein; is PC par Visual Studio mein "C++ ATL" component nahi, is liye local Windows build fail (`atlbase.h`).
+- macOS / Linux build check nahi hui (Mac/Linux nahi). Windows build CI (`build-windows`, `windows-2022`, soft fail — `windows-latest` par ATL na hone se fail hua tha) mein; is PC par Visual Studio mein "C++ ATL" component nahi, is liye local Windows build fail (`atlbase.h`).
 - workmanager_android abhi purana Kotlin Gradle Plugin use karta hai (Flutter warning) — naya version aaye to update.

@@ -177,13 +177,14 @@ Full explanation: [docs/architecture.md](docs/architecture.md).
 │   ├── kit_ui/                  design tokens, Material 3 theme, shared widgets
 │   └── kit_app/                 FeatureModule, bootstrap, BlocObserver
 ├── apps/
-│   └── template_app/            the app you copy for every new product
-│       ├── env/                 dev / staging / prod configuration
-│       ├── lib/app/             composition root (DI, router, database, modules)
-│       ├── lib/features/notes/  ⭐ reference feature — read this first
-│       ├── lib/features/settings/
-│       ├── lib/l10n/            English + Urdu (RTL)
-│       └── test/                repository, bloc and widget tests
+│   ├── template_app/            the app you copy for every new product
+│   │   ├── env/                 dev / staging / prod configuration
+│   │   ├── lib/app/             composition root (DI, router, database, modules)
+│   │   ├── lib/features/notes/  ⭐ reference feature — read this first
+│   │   ├── lib/features/settings/
+│   │   ├── lib/l10n/            English + Urdu (RTL)
+│   │   └── test/                repository, bloc and widget tests
+│   └── catalog/                 Widgetbook of every kit_ui widget
 ├── bricks/                      Mason generators: feature, feature_test
 ├── docs/                        architecture, sync protocol, database, testing…
 ├── .github/workflows/ci.yaml    format · generated-code check · analyze · test · secret scan
@@ -385,6 +386,7 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 | [Background sync](docs/background-sync.md) | Hybrid apps syncing while closed |
 | [Operations](docs/operations.md) | Environments, icons, versions, signing, CI/CD, crash reporting |
 | [Sync protocol](docs/sync-protocol.md) | Building the backend for hybrid apps |
+| [Developer tools](docs/developer-tools.md) | Running without a backend (mock server), the developer menu, the widget catalog |
 | [Testing](docs/testing.md) | Repository, bloc, widget, golden and accessibility tests; coverage |
 | [Security](docs/security.md) | Tokens, refresh, database encryption, screenshot blocking, obfuscation |
 | [Store compliance](docs/store-compliance.md) | Before the first release: account deletion, privacy manifest, consent |

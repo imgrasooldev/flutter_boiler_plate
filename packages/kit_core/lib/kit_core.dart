@@ -8,6 +8,7 @@ export 'src/analytics/analytics.dart';
 export 'src/billing/billing.dart';
 export 'src/config/app_config.dart';
 export 'src/config/data_mode.dart';
+export 'src/config/server_override.dart';
 export 'src/connectivity/connectivity_monitor.dart';
 export 'src/crash/crash_reporter.dart';
 export 'src/errors/failure.dart';

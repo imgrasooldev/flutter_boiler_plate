@@ -4,6 +4,10 @@ Flutter Kit does not care what the server is written in. Laravel, FastAPI,
 Django, Express, Go — if it speaks the small HTTP contract below, every data
 mode works. Paths are defaults; change them in one place each.
 
+Until the server exists, the in-memory `MockBackend` answers this whole
+contract (`env/mock.json`) — see [Developer tools](developer-tools.md). It is
+also a working reference of the expected answers.
+
 | What               | Endpoint                         | Used in          | Change it in                          |
 |--------------------|----------------------------------|------------------|---------------------------------------|
 | Sign in            | `POST /v1/auth/login`            | online, hybrid   | `AuthEndpoints`                       |

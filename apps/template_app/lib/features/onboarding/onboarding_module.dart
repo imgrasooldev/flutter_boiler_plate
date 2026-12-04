@@ -39,9 +39,10 @@ class OnboardingModule extends FeatureModule {
   @override
   ModuleRedirect redirect(GetIt di) => (context, state) {
     final done = di<OnboardingRepository>().isCompleted;
-    final here = state.matchedLocation == path;
-    if (!done && !here) return path;
-    if (done && here) return '/';
+    // Not done: always answer, even on the page itself — answering with the
+    // current page means "stay", so the sign-in guard waits its turn.
+    if (!done) return path;
+    if (state.matchedLocation == path) return '/';
     return null;
   };
 
