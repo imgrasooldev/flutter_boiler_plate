@@ -35,6 +35,14 @@ melos:
       exec: flutter test
       packageFilters:
         dirExists: test
+    test:coverage:
+      description: Run every test with coverage (coverage/lcov.info per package).
+      exec: flutter test --coverage
+      packageFilters:
+        dirExists: test
+    coverage:
+      description: "Fail if line coverage is below the minimum: melos run coverage"
+      run: dart run tool/coverage_gate.dart --min 50
     gen:
       description: Run code generation (Drift) in packages that need it.
       exec: dart run build_runner build

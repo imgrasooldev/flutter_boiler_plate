@@ -11,6 +11,7 @@ export 'package:kit_core/kit_core.dart'
 export 'src/backup/database_backup.dart';
 export 'src/database/open_connection.dart';
 export 'src/database/sync_columns.dart';
+export 'src/database/wipe_database.dart';
 export 'src/storage/preferences_store.dart';
 export 'src/storage/secure_token_store.dart';
 export 'src/sync/drift_sync_stores.dart';

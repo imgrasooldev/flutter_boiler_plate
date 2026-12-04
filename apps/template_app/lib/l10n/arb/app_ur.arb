@@ -107,5 +107,27 @@
   "notificationsTestHint": "5 سیکنڈ میں آئے گی، چاہے ایپ بند کر دیں۔",
   "notificationsTestScheduled": "یاد دہانی 5 سیکنڈ بعد کے لیے لگ گئی",
   "notificationsTestTitle": "کام کر رہا ہے!",
-  "notificationsTestBody": "سیٹنگز کھولنے کے لیے ٹیپ کریں۔"
+  "notificationsTestBody": "سیٹنگز کھولنے کے لیے ٹیپ کریں۔",
+
+  "deleteAccount": "اکاؤنٹ ختم کریں",
+  "deleteAccountTitle": "اپنا اکاؤنٹ ختم کریں؟",
+  "deleteAccountMessage": "آپ کا اکاؤنٹ اور اس کا ڈیٹا سرور اور اس ڈیوائس سے ہٹا دیا جائے گا۔ یہ واپس نہیں ہو سکتا۔",
+  "settingsPrivacy": "پرائیویسی",
+  "settingsAbout": "ایپ کے بارے میں",
+  "privacyAnalytics": "استعمال کے اعداد و شمار بھیجیں",
+  "privacyAnalyticsHint": "گمنام اسکرینز اور کام، ایپ بہتر بنانے کے لیے۔",
+  "privacyCrashReports": "خرابی کی رپورٹ بھیجیں",
+  "privacyCrashReportsHint": "کچھ ٹوٹنے پر تکنیکی تفصیل۔ کوئی ذاتی ڈیٹا نہیں۔",
+  "aboutPrivacyPolicy": "پرائیویسی پالیسی",
+  "aboutTerms": "استعمال کی شرائط",
+  "aboutLicenses": "اوپن سورس لائسنس",
+  "aboutVersion": "ورژن",
+  "reviewSection": "رائے",
+  "reviewRateApp": "ایپ کو ریٹ کریں",
+  "reviewRateAppHint": "آپ کا ریویو دوسروں کو ایپ ڈھونڈنے میں مدد دیتا ہے",
+  "notificationsWhy": "ہم نوٹیفکیشن صرف آپ کی اپنی لگائی یاد دہانیوں کے لیے استعمال کرتے ہیں۔ آپ انہیں کبھی بھی بند کر سکتے ہیں۔",
+  "permissionContinue": "جاری رکھیں",
+  "permissionNotNow": "ابھی نہیں",
+  "permissionBlocked": "یہ اجازت بند ہے۔ آپ اسے اس ایپ کی سسٹم سیٹنگز میں کھول سکتے ہیں۔",
+  "permissionOpenSettings": "سیٹنگز کھولیں"
 }

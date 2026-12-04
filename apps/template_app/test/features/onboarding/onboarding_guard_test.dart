@@ -60,7 +60,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp.router(
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: buildRouter(di, modules),
       ),

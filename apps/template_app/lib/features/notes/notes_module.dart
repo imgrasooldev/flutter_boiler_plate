@@ -51,7 +51,15 @@ class NotesModule extends FeatureModule {
         },
       )
       ..registerFactory(() => NotesCubit(di()))
-      ..registerFactory(() => NoteEditorBloc(di()));
+      ..registerFactory(
+        () => NoteEditorBloc(
+          di(),
+          // Optional: only when the review module is in the app.
+          onSaved: di.isRegistered<AppReview>()
+              ? di<AppReview>().significantEvent
+              : null,
+        ),
+      );
   }
 
   @override

@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_data/kit_data.dart';
@@ -48,7 +50,10 @@ Future<List<FeatureModule>> configureDependencies(
 }) async {
   final modules = resolveModules(allModules, config.dataMode);
 
-  _registerCore(config, database, preferences, connectivity);
+  final databaseKey = database == null && config.encryptDatabase && !kIsWeb
+      ? await DatabaseKey.obtain()
+      : null;
+  _registerCore(config, database, databaseKey, preferences, connectivity);
   if (config.dataMode.needsServer) _registerNetwork(config);
   _registerChangeTracking(config, modules);
   _registerRemoteConfig(config);
@@ -56,7 +61,12 @@ Future<List<FeatureModule>> configureDependencies(
     ..registerSingleton<Notifier>(notifier ?? await LocalNotifier.create())
     // Swap for an FCM / OneSignal adapter (docs/notifications.md).
     ..registerSingleton<PushMessaging>(const NoPushMessaging())
-    ..registerSingleton(crashReporter ?? const NoopCrashReporter())
+    // Sells nothing by default. Swap for an in_app_purchase adapter
+    // (docs/billing.md) — purchases are verified by your server.
+    ..registerSingleton<Billing>(const NoBilling())
+    ..registerSingleton<CrashReporter>(
+      ConsentCrashReporter(crashReporter ?? const NoopCrashReporter(), di()),
+    )
     ..registerSingleton<AppVersion>(
       installedVersion ??
           AppVersion.parse((await PackageInfo.fromPlatform()).version),
@@ -71,6 +81,7 @@ Future<List<FeatureModule>> configureDependencies(
     ..registerLazySingleton<GoRouter>(() => buildRouter(di, modules));
 
   // Fast, local start-up work only — the first frame waits for it.
+  await di<PrivacyConsent>().load();
   await di<RemoteConfigService>().load();
   for (final module in modules) {
     await module.initialize(di);
@@ -93,6 +104,7 @@ Future<List<FeatureModule>> configureDependencies(
 void _registerCore(
   AppConfig config,
   AppDatabase? database,
+  String? databaseKey,
   PreferencesStore? preferences,
   ConnectivityMonitor? connectivity,
 ) {
@@ -104,9 +116,17 @@ void _registerCore(
     ..registerSingleton<AppLogger>(logger)
     ..registerSingleton<Clock>(const SystemClock())
     ..registerSingleton<IdGenerator>(const UuidV7Generator())
-    // Swap for a Firebase / PostHog adapter; screens never change.
-    ..registerSingleton<Analytics>(
-      config.isProduction ? const NoopAnalytics() : LoggingAnalytics(logger),
+    ..registerLazySingleton(
+      () => PrivacyConsent(di()),
+      dispose: (consent) => consent.dispose(),
+    )
+    // Swap the inner one for a Firebase / PostHog adapter; screens never
+    // change. Nothing is sent until the user opts in (Settings → Privacy).
+    ..registerLazySingleton<Analytics>(
+      () => ConsentAnalytics(
+        config.isProduction ? const NoopAnalytics() : LoggingAnalytics(logger),
+        di(),
+      ),
     )
     ..registerSingleton<ConnectivityMonitor>(
       connectivity ??
@@ -118,7 +138,9 @@ void _registerCore(
       () => preferences ?? SharedPreferencesStore(),
     )
     ..registerLazySingleton<AppDatabase>(
-      () => database ?? AppDatabase(openAppDatabase('app')),
+      () =>
+          database ??
+          AppDatabase(openAppDatabase('app', encryptionKey: databaseKey)),
       dispose: (db) => db.close(),
     );
 }
@@ -132,7 +154,15 @@ void _registerNetwork(AppConfig config) {
       () => ApiClient.create(
         baseUrl: config.apiBaseUrl!,
         tokens: di(),
-        // Any 401 anywhere → the auth feature signs the user out.
+        // JWT backends: renew expired tokens silently. Only used when the
+        // login answer contained a refresh_token (Sanctum sends none).
+        refreshPath: '/v1/auth/refresh',
+        // The language the user picked (set in app.dart), so the server can
+        // answer validation messages and content in it.
+        headers: () => {
+          'Accept-Language': Intl.getCurrentLocale().replaceAll('_', '-'),
+        },
+        // Still 401 after that → the auth feature signs the user out.
         onUnauthorized: expiry.notify,
       ),
     );

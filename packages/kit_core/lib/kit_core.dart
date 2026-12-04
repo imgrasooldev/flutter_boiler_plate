@@ -5,6 +5,7 @@
 library;
 
 export 'src/analytics/analytics.dart';
+export 'src/billing/billing.dart';
 export 'src/config/app_config.dart';
 export 'src/config/data_mode.dart';
 export 'src/connectivity/connectivity_monitor.dart';
@@ -14,10 +15,13 @@ export 'src/logging/app_logger.dart';
 export 'src/notifications/notifier.dart';
 export 'src/notifications/push_messaging.dart';
 export 'src/paging/page_result.dart';
+export 'src/permissions/permission_flow.dart';
+export 'src/privacy/privacy_consent.dart';
 export 'src/remote_config/app_version.dart';
 export 'src/remote_config/remote_config.dart';
 export 'src/remote_config/remote_config_service.dart';
 export 'src/result/result.dart';
+export 'src/review/app_review.dart';
 export 'src/security/session_expiry.dart';
 export 'src/security/token_store.dart';
 export 'src/storage/preferences_store.dart';

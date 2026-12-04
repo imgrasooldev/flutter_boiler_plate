@@ -3,5 +3,10 @@
   "APP_ENV": "production",
   "DATA_MODE": "offline",
   "API_BASE_URL": "",
-  "APP_ID_SUFFIX": ""
+  "APP_ID_SUFFIX": "",
+  "PRIVACY_POLICY_URL": "https://example.com/privacy",
+  "TERMS_URL": "https://example.com/terms",
+  "ENCRYPT_DATABASE": false,
+  "DEEP_LINK_HOST": "example.com",
+  "APP_STORE_ID": ""
 }

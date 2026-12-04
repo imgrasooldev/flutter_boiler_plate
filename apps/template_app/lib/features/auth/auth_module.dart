@@ -5,7 +5,9 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
+import 'package:kit_data/kit_data.dart';
 
+import '../../app/database/app_database.dart';
 import '../../l10n/l10n.dart';
 import 'data/auth_repository.dart';
 import 'domain/auth_state.dart';
@@ -39,6 +41,7 @@ class AuthModule extends FeatureModule {
           prefs: di(),
           expiry: di(),
           deviceName: config.appName,
+          clearLocalData: () => wipeDatabase(di<AppDatabase>()),
         ),
         dispose: (auth) => auth.dispose(),
       )

@@ -703,6 +703,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to open Settings.'**
   String get notificationsTestBody;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and its data will be removed from the server and this device. This cannot be undone.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @privacyAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage statistics'**
+  String get privacyAnalytics;
+
+  /// No description provided for @privacyAnalyticsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous screens and actions, to improve the app.'**
+  String get privacyAnalyticsHint;
+
+  /// No description provided for @privacyCrashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get privacyCrashReports;
+
+  /// No description provided for @privacyCrashReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details when something breaks. No personal data.'**
+  String get privacyCrashReportsHint;
+
+  /// No description provided for @aboutPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get aboutPrivacyPolicy;
+
+  /// No description provided for @aboutTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get aboutTerms;
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get aboutLicenses;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get aboutVersion;
+
+  /// No description provided for @reviewSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get reviewSection;
+
+  /// No description provided for @reviewRateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this app'**
+  String get reviewRateApp;
+
+  /// No description provided for @reviewRateAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A review helps others find the app'**
+  String get reviewRateAppHint;
+
+  /// No description provided for @notificationsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We use notifications only for reminders you set yourself. You can turn them off any time.'**
+  String get notificationsWhy;
+
+  /// No description provided for @permissionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permissionContinue;
+
+  /// No description provided for @permissionNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get permissionNotNow;
+
+  /// No description provided for @permissionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This permission is turned off. You can allow it in the system settings for this app.'**
+  String get permissionBlocked;
+
+  /// No description provided for @permissionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permissionOpenSettings;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 
@@ -21,7 +23,12 @@ Future<void> main() async {
     logger: ConsoleLogger(
       minLevel: config.isProduction ? LogLevel.warning : LogLevel.debug,
     ),
-    reportError: (error, stack) => crashes.record(error, stack, fatal: true),
+    // Goes through the user's consent once DI is ready (Settings → Privacy).
+    reportError: (error, stack) {
+      if (di.isRegistered<CrashReporter>()) {
+        unawaited(di<CrashReporter>().record(error, stack, fatal: true));
+      }
+    },
     setUp: () async {
       await configureDependencies(config, appModules, crashReporter: crashes);
       await BackgroundSync.schedule(config); // hybrid on Android/iOS only

@@ -63,6 +63,28 @@ class LocalNotifier implements Notifier {
   Stream<String?> get taps => _taps.stream;
 
   @override
+  Future<bool> hasPermission() async {
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android != null) {
+      return await android.areNotificationsEnabled() ?? false;
+    }
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    final macos = _plugin
+        .resolvePlatformSpecificImplementation<
+          MacOSFlutterLocalNotificationsPlugin
+        >();
+    final options =
+        await ios?.checkPermissions() ?? await macos?.checkPermissions();
+    return options?.isEnabled ?? false;
+  }
+
+  @override
   Future<bool> requestPermission() async {
     final android = _plugin
         .resolvePlatformSpecificImplementation<

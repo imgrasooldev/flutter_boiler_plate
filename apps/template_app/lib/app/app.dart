@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_ui/kit_ui.dart';
@@ -29,7 +30,7 @@ class App extends StatelessWidget {
         darkTheme: _theme.dark,
         themeMode: appearance.themeMode,
         locale: appearance.locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: di<GoRouter>(),
         builder: (context, child) => _AppFrame(child: child!),
@@ -48,6 +49,8 @@ class _AppFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Dates, numbers and the API's Accept-Language follow the app language.
+    Intl.defaultLocale = Localizations.localeOf(context).toLanguageTag();
     final mode = di<AppConfig>().dataMode;
     final page = mode.needsServer
         ? OfflineBanner(

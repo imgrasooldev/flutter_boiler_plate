@@ -1,8 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../app/permissions/ask_permission.dart';
 import '../../../l10n/l10n.dart';
+import '../data/notification_permission.dart';
 
 /// "Allow notifications" and "Send a test" on the Settings screen.
 class NotificationsSection extends StatelessWidget {
@@ -12,7 +16,19 @@ class NotificationsSection extends StatelessWidget {
 
   Future<void> _allow(BuildContext context) async {
     final l10n = context.l10n;
-    final granted = await notifier.requestPermission();
+    final granted = await askPermission(
+      context,
+      NotificationPermission(
+        notifier,
+        // iOS can open the app's settings page; Android needs a plugin
+        // (see docs/permissions.md), so it shows the hint instead.
+        openSettings: defaultTargetPlatform == TargetPlatform.iOS
+            ? () => launchUrl(Uri.parse('app-settings:'))
+            : null,
+      ),
+      title: l10n.notificationsAllow,
+      reason: l10n.notificationsWhy,
+    );
     if (!context.mounted) return;
     context.showMessage(
       granted ? l10n.notificationsAllowed : l10n.notificationsDenied,

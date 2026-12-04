@@ -3,6 +3,24 @@
 All notable changes to this kit. Format: [Keep a Changelog](https://keepachangelog.com);
 packages follow [semver](https://semver.org).
 
+## [0.4.0] — 2026-12-05
+
+### Added
+
+- Store compliance: in-app **account deletion** (`DELETE /v1/auth/me`) with local data wipe; local data also wiped when a different user signs in; iOS `PrivacyInfo.xcprivacy`; privacy policy / terms links (`PRIVACY_POLICY_URL`, `TERMS_URL`); opt-in consent for analytics and crash reports (`PrivacyConsent`, `ConsentAnalytics`, `ConsentCrashReporter`); About section with licences and version.
+- Security: silent **token refresh** with single-flight retry (`refresh_token`, `/v1/auth/refresh`); obfuscated release builds with uploaded symbols; `SecureScreen` (Android `FLAG_SECURE`, iOS app-switcher cover); opt-in **database encryption** (SQLite3MultipleCiphers, key in keychain, `ENCRYPT_DATABASE`).
+- Network: `ApiClient.upload` (multipart with progress, `UploadFile`), `patch`, `headers` callback (`Accept-Language` follows the app language), `RetryInterceptor` for GET/HEAD on timeouts and 502–504.
+- `kit_core` — `AppReview` + `ReviewPrompter` (rating at good moments), `ensurePermission` + `PermissionAccess`, `Billing` interface (`NoBilling`, `FakeBilling`), `Notifier.hasPermission`, `wipeDatabase` (kit_data).
+- `template_app` — review module (Settings → Feedback, asks after saving notes), explain-first permission dialogs (`askPermission`), Android App Links (`DEEP_LINK_HOST`), Windows / macOS / Linux folders.
+- Tests: golden tests (light, dark, Urdu RTL), accessibility guideline tests, coverage gate in CI (`melos run test:coverage`, `melos run coverage`).
+- Repo: LICENSE (MIT), SECURITY.md, PR and issue templates, CODEOWNERS example, Dependabot (pub + GitHub Actions).
+- Docs: security, store compliance, permissions, deep links, in-app purchases.
+
+### Fixed
+
+- Urdu (and every non-English locale) failed to open: the app now uses the `material_ui` / `cupertino_ui` localisation delegates (`appLocalizationsDelegates`).
+- CI never started: `.fvmrc` had a UTF-8 byte-order mark the Flutter setup action could not parse.
+
 ## [0.3.0] — 2026-12-04
 
 ### Added

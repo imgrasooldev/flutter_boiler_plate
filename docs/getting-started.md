@@ -9,6 +9,7 @@
 | [FVM](https://fvm.app) | optional, recommended | Same Flutter version on every machine |
 | [Mason CLI](https://pub.dev/packages/mason_cli) | 0.1.x | Feature generator |
 | Android Studio / Xcode | latest | Platform builds |
+| Visual Studio 2022 (optional) | latest | Windows desktop builds — workload "Desktop development with C++" **plus the "C++ ATL" component** (plugins need `atlbase.h`) |
 
 ```bash
 dart pub global activate fvm        # optional

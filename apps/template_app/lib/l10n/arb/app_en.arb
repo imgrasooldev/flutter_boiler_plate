@@ -119,5 +119,27 @@
   "notificationsTestHint": "Arrives in 5 seconds, even if you close the app.",
   "notificationsTestScheduled": "Reminder set for 5 seconds from now",
   "notificationsTestTitle": "It works!",
-  "notificationsTestBody": "Tap to open Settings."
+  "notificationsTestBody": "Tap to open Settings.",
+
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountMessage": "Your account and its data will be removed from the server and this device. This cannot be undone.",
+  "settingsPrivacy": "Privacy",
+  "settingsAbout": "About",
+  "privacyAnalytics": "Share usage statistics",
+  "privacyAnalyticsHint": "Anonymous screens and actions, to improve the app.",
+  "privacyCrashReports": "Send crash reports",
+  "privacyCrashReportsHint": "Technical details when something breaks. No personal data.",
+  "aboutPrivacyPolicy": "Privacy policy",
+  "aboutTerms": "Terms of use",
+  "aboutLicenses": "Open-source licences",
+  "aboutVersion": "Version",
+  "reviewSection": "Feedback",
+  "reviewRateApp": "Rate this app",
+  "reviewRateAppHint": "A review helps others find the app",
+  "notificationsWhy": "We use notifications only for reminders you set yourself. You can turn them off any time.",
+  "permissionContinue": "Continue",
+  "permissionNotNow": "Not now",
+  "permissionBlocked": "This permission is turned off. You can allow it in the system settings for this app.",
+  "permissionOpenSettings": "Open settings"
 }

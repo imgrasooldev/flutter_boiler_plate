@@ -23,6 +23,9 @@ class AppConfig {
     required this.environment,
     required this.dataMode,
     this.apiBaseUrl,
+    this.privacyPolicyUrl,
+    this.termsUrl,
+    this.encryptDatabase = false,
     this.syncInterval = const Duration(minutes: 15),
   }) : assert(
          !(dataMode != DataMode.offline && apiBaseUrl == null),
@@ -32,6 +35,8 @@ class AppConfig {
   /// Reads the compile-time defines. Call this once, in `main`.
   factory fromEnvironment() {
     const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
+    const privacyUrl = String.fromEnvironment('PRIVACY_POLICY_URL');
+    const termsUrl = String.fromEnvironment('TERMS_URL');
     return AppConfig(
       appName: const String.fromEnvironment(
         'APP_NAME',
@@ -42,6 +47,12 @@ class AppConfig {
       ),
       dataMode: DataMode.parse(const String.fromEnvironment('DATA_MODE')),
       apiBaseUrl: apiBaseUrl.isEmpty ? null : apiBaseUrl,
+      privacyPolicyUrl: privacyUrl.isEmpty ? null : privacyUrl,
+      termsUrl: termsUrl.isEmpty ? null : termsUrl,
+      // Opt-in only: absent or "false" → plain database. Compile-time value,
+      // so the analyzer only ever sees the default here.
+      // ignore: avoid_redundant_argument_values
+      encryptDatabase: const bool.fromEnvironment('ENCRYPT_DATABASE'),
     );
   }
 
@@ -49,6 +60,14 @@ class AppConfig {
   final AppEnvironment environment;
   final DataMode dataMode;
   final String? apiBaseUrl;
+
+  /// Shown in Settings → About. Both stores require a privacy policy.
+  final String? privacyPolicyUrl;
+  final String? termsUrl;
+
+  /// Encrypt the local database (mobile/desktop). Off by default; see
+  /// `openAppDatabase` in kit_data for the one-time setup.
+  final bool encryptDatabase;
   final Duration syncInterval;
 
   bool get isProduction => environment == AppEnvironment.production;
@@ -58,6 +77,9 @@ class AppConfig {
     environment: environment,
     dataMode: dataMode ?? this.dataMode,
     apiBaseUrl: apiBaseUrl ?? this.apiBaseUrl,
+    privacyPolicyUrl: privacyPolicyUrl,
+    termsUrl: termsUrl,
+    encryptDatabase: encryptDatabase,
     syncInterval: syncInterval,
   );
 

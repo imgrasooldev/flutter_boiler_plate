@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run with env/dev.json (DATA_MODE=hybrid)
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Data mode
+      options: [offline, online, hybrid, not sure]
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      placeholder: Android 15 (Pixel 8) / iOS 18 / Chrome 140
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: shell

@@ -49,6 +49,9 @@ android {
         applicationId = "com.flutterkit.template_app"
         applicationIdSuffix = dartDefines["APP_ID_SUFFIX"].orEmpty()
         resValue("string", "app_name", dartDefines["APP_NAME"] ?: "Flutter Kit")
+        // https://<DEEP_LINK_HOST>/... opens the app (AndroidManifest.xml).
+        manifestPlaceholders["deepLinkHost"] =
+            dartDefines["DEEP_LINK_HOST"]?.takeIf { it.isNotBlank() } ?: "example.com"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

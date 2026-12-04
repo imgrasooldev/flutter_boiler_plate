@@ -45,3 +45,6 @@ unless you truly need a server — you can switch later without migrations.
       `flutter build appbundle --dart-define-from-file=env/prod.json --obfuscate --split-debug-info=build/symbols`
 - [ ] Keystore and `key.properties` stored outside git
 - [ ] Privacy policy and store listing ready
+- [ ] Everything in [store compliance](store-compliance.md) replaced and filled in
+- [ ] `DEEP_LINK_HOST` / `APP_STORE_ID` set, or the review module removed
+- [ ] Desktop folders (`windows/`, `macos/`, `linux/`) deleted if the app is mobile-only

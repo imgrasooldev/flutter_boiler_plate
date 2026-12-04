@@ -347,4 +347,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsTestBody => 'Tap to open Settings.';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountMessage =>
+      'Your account and its data will be removed from the server and this device. This cannot be undone.';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get privacyAnalytics => 'Share usage statistics';
+
+  @override
+  String get privacyAnalyticsHint =>
+      'Anonymous screens and actions, to improve the app.';
+
+  @override
+  String get privacyCrashReports => 'Send crash reports';
+
+  @override
+  String get privacyCrashReportsHint =>
+      'Technical details when something breaks. No personal data.';
+
+  @override
+  String get aboutPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get aboutTerms => 'Terms of use';
+
+  @override
+  String get aboutLicenses => 'Open-source licences';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get reviewSection => 'Feedback';
+
+  @override
+  String get reviewRateApp => 'Rate this app';
+
+  @override
+  String get reviewRateAppHint => 'A review helps others find the app';
+
+  @override
+  String get notificationsWhy =>
+      'We use notifications only for reminders you set yourself. You can turn them off any time.';
+
+  @override
+  String get permissionContinue => 'Continue';
+
+  @override
+  String get permissionNotNow => 'Not now';
+
+  @override
+  String get permissionBlocked =>
+      'This permission is turned off. You can allow it in the system settings for this app.';
+
+  @override
+  String get permissionOpenSettings => 'Open settings';
 }

@@ -15,7 +15,9 @@ part 'note_editor_state.dart';
 /// typing is processed in order, while save and delete use `droppable()` —
 /// tapping "Save" five times saves exactly once.
 class NoteEditorBloc extends Bloc<NoteEditorEvent, NoteEditorState> {
-  new(this._repository) : super(const NoteEditorState()) {
+  /// [onSaved] runs after every successful save — the app uses it to ask
+  /// for a store rating at a happy moment (review module).
+  new(this._repository, {this.onSaved}) : super(const NoteEditorState()) {
     on<NoteEditorStarted>(_onStarted);
     on<NoteEditorTitleChanged>(_onTitleChanged);
     on<NoteEditorBodyChanged>(_onBodyChanged);
@@ -24,6 +26,7 @@ class NoteEditorBloc extends Bloc<NoteEditorEvent, NoteEditorState> {
   }
 
   final NoteRepository _repository;
+  final Future<void> Function()? onSaved;
 
   Future<void> _onStarted(
     NoteEditorStarted event,
@@ -79,6 +82,7 @@ class NoteEditorBloc extends Bloc<NoteEditorEvent, NoteEditorState> {
     switch (result) {
       case Ok(value: final note):
         emit(state.copyWith(status: NoteEditorStatus.saved, noteId: note.id));
+        await onSaved?.call();
       case Err(failure: ValidationFailure(:final fieldErrors)):
         emit(
           state.copyWith(

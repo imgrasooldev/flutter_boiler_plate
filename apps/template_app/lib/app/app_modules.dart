@@ -1,11 +1,13 @@
 import 'package:kit_app/kit_app.dart';
 
+import '../features/about/about_module.dart';
 import '../features/app_lock/app_lock_module.dart';
 import '../features/auth/auth_module.dart';
 import '../features/backup/backup_module.dart';
 import '../features/notes/notes_module.dart';
 import '../features/notifications/notifications_module.dart';
 import '../features/onboarding/onboarding_module.dart';
+import '../features/review/review_module.dart';
 import '../features/settings/settings_module.dart';
 
 /// The whole app, feature by feature.
@@ -27,4 +29,6 @@ const List<FeatureModule> appModules = [
   BackupModule(),
   AppLockModule(),
   NotificationsModule(),
+  ReviewModule(),
+  AboutModule(),
 ];

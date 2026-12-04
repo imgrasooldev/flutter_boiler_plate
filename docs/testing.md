@@ -68,9 +68,43 @@ Use `tester.pumpApp(...)` from `test/helpers/pump_app.dart` — it wraps the
 widget in a `MaterialApp` with the real localisations, so you assert on the
 same text users see.
 
+## Golden tests (pixel snapshots)
+
+`test/goldens/` renders screens in **light, dark and Urdu right-to-left** and
+compares them with the PNGs in `test/goldens/images/`. Text shows as boxes —
+that is Flutter's test font, the same on every computer.
+
+```bash
+flutter test --tags golden                    # compare
+flutter test --tags golden --update-goldens   # after an intended design change
+```
+
+Review changed PNGs in the diff before committing. A small tolerance
+(`test/flutter_test_config.dart`) keeps one set valid on Windows, macOS and
+Linux CI. On a CI failure, download the `golden-failures` artifact to see
+the difference.
+
+## Accessibility tests
+
+`test/a11y/accessibility_test.dart` checks every listed screen, light and
+dark, against Flutter's guidelines: tap targets (48 dp Android / 44 pt iOS),
+labelled buttons for screen readers, and text contrast (WCAG AA). **Add each
+new page to its `screens` map.**
+
+## Coverage
+
+```bash
+dart run melos run test:coverage --no-select   # coverage/lcov.info per package
+dart run melos run coverage --no-select        # fails below the minimum
+```
+
+CI fails when total line coverage drops below the minimum in the root
+`pubspec.yaml` (generated code is not counted). Raise it as tests are added
+so it can only go up.
+
 ## Definition of done
 
 - [ ] New repository method → repository test against in-memory DB
 - [ ] New bloc/cubit → success + failure (+ concurrency if a transformer is used)
-- [ ] New screen → widget test for each visible state
+- [ ] New screen → widget test for each visible state, added to the a11y test
 - [ ] Schema change → `make-migrations` + generated migration test passes

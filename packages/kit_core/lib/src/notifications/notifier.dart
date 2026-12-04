@@ -5,6 +5,9 @@ import 'dart:async';
 ///
 /// The Flutter implementation is `LocalNotifier` in `kit_app`.
 abstract interface class Notifier {
+  /// Whether notifications may be shown right now, without asking.
+  Future<bool> hasPermission();
+
   /// Asks the user once (Android 13+, iOS). `false` if they said no.
   Future<bool> requestPermission();
 
@@ -34,6 +37,9 @@ abstract interface class Notifier {
 /// Does nothing. For platforms without notifications, and previews.
 class NoopNotifier implements Notifier {
   const new();
+
+  @override
+  Future<bool> hasPermission() async => false;
 
   @override
   Future<bool> requestPermission() async => false;
@@ -70,6 +76,9 @@ class FakeNotifier implements Notifier {
   bool permission = true;
 
   void tap(String? payload) => _taps.add(payload);
+
+  @override
+  Future<bool> hasPermission() async => permission;
 
   @override
   Future<bool> requestPermission() async => permission;

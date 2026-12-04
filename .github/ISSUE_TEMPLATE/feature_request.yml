@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a building block for the kit.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+      description: Remember the kit is a boilerplate — new pieces should be optional modules or interfaces that apps can remove or swap.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [kit_core, kit_sync, kit_network, kit_data, kit_ui, kit_app, template_app, tooling / CI, docs]

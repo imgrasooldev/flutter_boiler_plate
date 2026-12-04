@@ -385,7 +385,12 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 | [Background sync](docs/background-sync.md) | Hybrid apps syncing while closed |
 | [Operations](docs/operations.md) | Environments, icons, versions, signing, CI/CD, crash reporting |
 | [Sync protocol](docs/sync-protocol.md) | Building the backend for hybrid apps |
-| [Testing](docs/testing.md) | Writing repository, bloc and widget tests |
+| [Testing](docs/testing.md) | Repository, bloc, widget, golden and accessibility tests; coverage |
+| [Security](docs/security.md) | Tokens, refresh, database encryption, screenshot blocking, obfuscation |
+| [Store compliance](docs/store-compliance.md) | Before the first release: account deletion, privacy manifest, consent |
+| [Permissions](docs/permissions.md) | Asking for camera, location, notifications the store-friendly way |
+| [Deep links](docs/deep-links.md) | https links that open a page in the app |
+| [In-app purchases](docs/billing.md) | Selling subscriptions or unlocks, with server verification |
 | [Design system](docs/design-system.md) | Building UI, theming, re-branding |
 | [Starting a new app](docs/new-app.md) | Turning the template into a real product |
 | [AGENTS.md](AGENTS.md) | Rules for every contributor, human or AI |

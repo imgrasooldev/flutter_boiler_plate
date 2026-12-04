@@ -346,4 +346,73 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationsTestBody => 'سیٹنگز کھولنے کے لیے ٹیپ کریں۔';
+
+  @override
+  String get deleteAccount => 'اکاؤنٹ ختم کریں';
+
+  @override
+  String get deleteAccountTitle => 'اپنا اکاؤنٹ ختم کریں؟';
+
+  @override
+  String get deleteAccountMessage =>
+      'آپ کا اکاؤنٹ اور اس کا ڈیٹا سرور اور اس ڈیوائس سے ہٹا دیا جائے گا۔ یہ واپس نہیں ہو سکتا۔';
+
+  @override
+  String get settingsPrivacy => 'پرائیویسی';
+
+  @override
+  String get settingsAbout => 'ایپ کے بارے میں';
+
+  @override
+  String get privacyAnalytics => 'استعمال کے اعداد و شمار بھیجیں';
+
+  @override
+  String get privacyAnalyticsHint =>
+      'گمنام اسکرینز اور کام، ایپ بہتر بنانے کے لیے۔';
+
+  @override
+  String get privacyCrashReports => 'خرابی کی رپورٹ بھیجیں';
+
+  @override
+  String get privacyCrashReportsHint =>
+      'کچھ ٹوٹنے پر تکنیکی تفصیل۔ کوئی ذاتی ڈیٹا نہیں۔';
+
+  @override
+  String get aboutPrivacyPolicy => 'پرائیویسی پالیسی';
+
+  @override
+  String get aboutTerms => 'استعمال کی شرائط';
+
+  @override
+  String get aboutLicenses => 'اوپن سورس لائسنس';
+
+  @override
+  String get aboutVersion => 'ورژن';
+
+  @override
+  String get reviewSection => 'رائے';
+
+  @override
+  String get reviewRateApp => 'ایپ کو ریٹ کریں';
+
+  @override
+  String get reviewRateAppHint =>
+      'آپ کا ریویو دوسروں کو ایپ ڈھونڈنے میں مدد دیتا ہے';
+
+  @override
+  String get notificationsWhy =>
+      'ہم نوٹیفکیشن صرف آپ کی اپنی لگائی یاد دہانیوں کے لیے استعمال کرتے ہیں۔ آپ انہیں کبھی بھی بند کر سکتے ہیں۔';
+
+  @override
+  String get permissionContinue => 'جاری رکھیں';
+
+  @override
+  String get permissionNotNow => 'ابھی نہیں';
+
+  @override
+  String get permissionBlocked =>
+      'یہ اجازت بند ہے۔ آپ اسے اس ایپ کی سسٹم سیٹنگز میں کھول سکتے ہیں۔';
+
+  @override
+  String get permissionOpenSettings => 'سیٹنگز کھولیں';
 }

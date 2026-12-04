@@ -13,11 +13,16 @@ class AuthEndpoints {
     this.login = '/v1/auth/login',
     this.me = '/v1/auth/me',
     this.logout = '/v1/auth/logout',
+    this.deleteAccount = '/v1/auth/me',
   });
 
   final String login;
   final String me;
   final String logout;
+
+  /// `DELETE` — required by the App Store and Google Play for any app that
+  /// lets people sign up.
+  final String deleteAccount;
 }
 
 /// Bearer-token sign-in that works with any backend (Laravel Sanctum,
@@ -28,6 +33,7 @@ class AuthEndpoints {
 /// | `POST login`   | `{email, password, device_name}` | `{token or access_token, user?}`      |
 /// | `GET  me`      | —                                | `{user}` or the user object itself    |
 /// | `POST logout`  | —                                | anything (best effort)                |
+/// | `DELETE me`    | —                                | 2xx when the account is gone          |
 ///
 /// A `{"data": …}` envelope is accepted everywhere. If the login answer has
 /// no `user`, it is fetched from `me` right after.
@@ -43,17 +49,25 @@ class AuthRepository {
     required SessionExpiry expiry,
     required this._deviceName,
     this._endpoints = const AuthEndpoints(),
+    this._clearLocalData,
   }) {
     _expirySubscription = expiry.stream.listen((_) => unawaited(signOut()));
   }
 
   static const _userKey = 'auth.user';
 
+  /// Who used this device last — kept after sign-out, so we can tell when a
+  /// *different* person signs in.
+  static const _lastUserKey = 'auth.last_user_id';
+
   final ApiClient _api;
   final TokenStore _tokens;
   final PreferencesStore _prefs;
   final String _deviceName;
   final AuthEndpoints _endpoints;
+
+  /// Wipes this device's copy of the user's data (database rows).
+  final Future<void> Function()? _clearLocalData;
   late final StreamSubscription<void> _expirySubscription;
 
   final _changes = StreamController<AuthState>.broadcast();
@@ -92,12 +106,14 @@ class AuthRepository {
     if (login case Err(:final failure)) return Result.err(failure);
     final response = login.valueOrNull!;
     await _tokens.writeAccessToken(response.token);
+    await _tokens.writeRefreshToken(response.refreshToken);
 
     final user = response.user != null
         ? Result.ok(response.user!)
         : await _fetchMe();
     switch (user) {
       case Ok(value: final user):
+        await _forgetPreviousUser(user);
         await _saveUser(user);
       case Err():
         await _tokens.clear();
@@ -121,6 +137,28 @@ class AuthRepository {
     final hadToken = await _tokens.readAccessToken() != null;
     await _clear();
     if (hadToken) unawaited(_api.post(_endpoints.logout, decode: (_) {}));
+  }
+
+  /// Deletes the account on the server, then everything about it on this
+  /// device. Stays signed in if the server refuses (e.g. offline), so the
+  /// user can try again.
+  Future<Result<void>> deleteAccount() async {
+    final result = await _api.delete(_endpoints.deleteAccount);
+    if (result.isOk) {
+      await _clearLocalData?.call();
+      await _prefs.remove(_lastUserKey);
+      await _clear();
+    }
+    return result;
+  }
+
+  /// A different person signing in must not see the previous one's data.
+  /// Sign-out alone keeps it: unsynced changes are not lost when the same
+  /// person signs back in.
+  Future<void> _forgetPreviousUser(User user) async {
+    final previous = await _prefs.getString(_lastUserKey);
+    if (previous != null && previous != user.id) await _clearLocalData?.call();
+    await _prefs.setString(_lastUserKey, user.id);
   }
 
   Future<Result<User>> _fetchMe() =>
@@ -159,7 +197,7 @@ Map<String, Object?> _user(Object? json) {
 }
 
 class _LoginResponse {
-  const new(this.token, this.user);
+  const new(this.token, this.user, this.refreshToken);
 
   factory fromJson(Object? json) {
     final body = unwrapObject(json);
@@ -170,9 +208,11 @@ class _LoginResponse {
     return _LoginResponse(
       token,
       body['user'] is Map ? User.fromJson(_user(body)) : null,
+      body['refresh_token'] as String?,
     );
   }
 
   final String token;
   final User? user;
+  final String? refreshToken;
 }

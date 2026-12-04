@@ -1,0 +1,7 @@
+# Who must review changes to which paths. GitHub asks them automatically.
+# Replace the example handles with real users or teams, then uncomment.
+#
+# *                         @your-org/mobile
+# /packages/kit_sync/       @your-org/sync-owners
+# /packages/kit_network/    @your-org/backend-integration
+# /.github/                 @your-org/devops

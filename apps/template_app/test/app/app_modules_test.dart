@@ -16,6 +16,8 @@ void main() {
       'backup',
       'app_lock',
       'notifications',
+      'review',
+      'about',
     ]);
   });
 
@@ -28,6 +30,8 @@ void main() {
         'settings',
         'app_lock',
         'notifications',
+        'review',
+        'about',
       ]);
     }
   });
