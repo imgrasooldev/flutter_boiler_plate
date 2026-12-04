@@ -75,6 +75,17 @@ Aakhri update: 2026-12-05 — v0.5.0 + fingerprint/face logic (UserVerifier). Pe
 - iOS par Podfile nahi (Swift Package Manager) — Podfile wali plugin settings (permission_handler macros) kaam nahi karengi.
 - Code / docs / commits mein kisi client ka naam nahi.
 
+## Ghar / naye PC par kaam shuru (sab se pehle)
+1. `git pull` (main), phir root mein `flutter pub get`.
+2. `dart run melos run check --no-select` — fingerprint/face wala commit (`ca1198f`) bina poore check ke push hua tha. Kuch fail ho to pehle wahi theek karo.
+3. GitHub Actions par `0d82316` (v0.5.0) aur `ca1198f` ke CI runs dekho (Windows job soft fail hai, baqi green hone chahiye).
+
+## Agle groups (owner se poochh kar, ek ek kar ke)
+- Group 1 (mock server, developer menu, widget catalog) — ho gaya (v0.5.0).
+- Group 2 — release aur store: Fastlane / Actions se Play internal + TestFlight upload, Android in-app update (Play), Shorebird code push (opt-in).
+- Group 3 — security (opt-in): Dio certificate pinning (env se on/off), root/jailbreak check (interface + default "kuch nahi").
+- Group 4 — UI wala tha (dynamic color, 200% font test, network image cache, tablet layout). Owner ne kaha boilerplate mein UI nahi — is liye sirf logic/interface wala hissa ho sakta hai, ya chhor do; pehle poochho.
+
 ## Baqi (agla kaam)
 - App ko asal phone / emulator par chala kar nahi dekha; iOS build check nahi hui (Mac nahi).
 - In-app purchases: sirf interface (`Billing`); `in_app_purchase` adapter + paywall jab koi app beche — store accounts + server verify chahiye.
