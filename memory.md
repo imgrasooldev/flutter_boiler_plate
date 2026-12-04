@@ -1,7 +1,7 @@
 # Flutter Kit — memory
 
 Har naye session / developer ke liye: kaam shuru karne se pehle ye parh lein.
-Aakhri update: 2026-12-05 — v0.5.0 (mock server, developer menu, widget catalog; pehle 0.4: store, security, network, tests…). Commit hash ke liye `git log -1` dekhein.
+Aakhri update: 2026-12-05 — v0.5.0 + fingerprint/face logic (UserVerifier). Pehle 0.4: store, security, network, tests… Commit hash ke liye `git log -1` dekhein.
 
 ## Ye kya hai
 - Reusable Flutter boilerplate (monorepo): har nai app isi se shuru hoti hai.
@@ -41,6 +41,14 @@ Aakhri update: 2026-12-05 — v0.5.0 (mock server, developer menu, widget catalo
 - Widget catalog `apps/catalog` (Widgetbook). Widgetbook `flutter/material` use karta hai — is liye `Widgetbook` + `ThemeAddon<ThemeData>` haath se (material_ui types alag hain).
 - Bug theek: online/hybrid pehli dafa "Page not found" (onboarding aur sign-in guard ek doosre ko bhejte the). Ab guard current page lautaye = "yahin raho".
 - Docs: `docs/developer-tools.md`.
+
+## 0.5 ke baad (Unreleased)
+- `UserVerifier` (kit_core) = fingerprint/face/screen lock interface; `LocalUserVerifier` (kit_app, local_auth) injector mein har mode mein. `verifier.confirm(reason)` = ek line ki tasdeeq (device par lock hi na ho to true).
+- App lock (`AppLockCubit`): `state.kind` (face/fingerprint/screenLock/none), `setTimeout` + `timeoutChoices` (foran/30s/1m/5m, save hota hai), `state.lastResult` (lockedOut, notSetUp). Sirf logic — screens nahi badlin.
+- Account delete se pehle fingerprint/face (AccountSection, verifier optional).
+- Purana `BiometricAuth` hata diya; template_app ki direct `local_auth` dependency bhi (ab kit_app se aati hai).
+- **Poora `melos check` is kaam par nahi chala** (owner ne kaha ghar ja kar chalayenge). Sirf kit_core `user_verifier_test` aur kit_app `local_user_verifier_test` paas hue; `app_lock_cubit_test`, analyze aur baqi tests pehle chalayein.
+- Owner ka qaida: **boilerplate mein naya UI nahi banana** — sirf reusable logic/interface; screens har app apni banaye.
 
 ## Commands
 - Poora check (CI jaisa): `dart run melos run check --no-select`

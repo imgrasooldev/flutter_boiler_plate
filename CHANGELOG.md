@@ -3,6 +3,18 @@
 All notable changes to this kit. Format: [Keep a Changelog](https://keepachangelog.com);
 packages follow [semver](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- `UserVerifier` (kit_core) with `BiometricKind`, `VerificationResult`, `confirm()`, `NoUserVerifier`, `FakeUserVerifier`; `LocalUserVerifier` (kit_app, `local_auth`), registered app-wide.
+- App lock: knows face vs fingerprint (`state.kind`), saved lock-after time (`setTimeout`, `timeoutChoices`), why a check failed (`state.lastResult`: lockedOut, notSetUp). No new screens — logic only.
+- Deleting the account asks for fingerprint / face first (skipped on devices without a lock).
+
+### Changed
+
+- `BiometricAuth` in the app-lock feature is replaced by `UserVerifier`.
+
 ## [0.5.0] — 2026-12-05
 
 ### Added

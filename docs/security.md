@@ -38,6 +38,27 @@ database rather than writing plain text.
 > plain database. Ship it from the first release, or write a one-time
 > export/import migration. Not supported on web.
 
+## Confirming it is really them
+
+`UserVerifier` (kit_core) is fingerprint / face / screen lock behind an
+interface; `LocalUserVerifier` (kit_app, `local_auth`) is registered in
+`injector.dart`. The app lock uses it, and any feature can ask before a
+sensitive action in one line:
+
+```dart
+if (!await verifier.confirm('Delete your account?')) return;
+```
+
+`confirm` is `true` when the person passed — or when the device has no lock
+at all, so those users are never blocked. The template asks before
+**deleting the account** (`AccountSection`). For your own handling use
+`verify(reason)`, which tells `verified`, `cancelled`, `failed`,
+`lockedOut`, `notSetUp` or `unavailable`. Tests use `FakeUserVerifier`;
+`configureDependencies(userVerifier: …)` swaps it in for the whole app.
+
+Remove: drop the `registerSingleton<UserVerifier>` line and `AppLockModule`;
+`AccountSection` then skips the check.
+
 ## Blocking screenshots (opt-in, per page)
 
 ```dart

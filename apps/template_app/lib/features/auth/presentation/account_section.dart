@@ -11,9 +11,13 @@ import '../domain/auth_state.dart';
 /// and delete account. Contributed by `AuthModule`, so Settings never imports
 /// anything from the auth feature.
 class AccountSection extends StatelessWidget {
-  const new({required this.auth, super.key});
+  const new({required this.auth, this.verifier, super.key});
 
   final AuthRepository auth;
+
+  /// Asks for fingerprint / face before deleting the account. `null` skips
+  /// the check.
+  final UserVerifier? verifier;
 
   Future<void> _signOut(BuildContext context) async {
     final l10n = context.l10n;
@@ -40,6 +44,11 @@ class AccountSection extends StatelessWidget {
       isDestructive: true,
     );
     if (!yes) return;
+    // Someone holding an unlocked phone should not delete the account.
+    if (verifier case final check?
+        when !await check.confirm(l10n.deleteAccountTitle)) {
+      return;
+    }
     final result = await auth.deleteAccount();
     if (!context.mounted) return;
     if (result case Err(:final failure)) {

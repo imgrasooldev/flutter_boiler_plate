@@ -10,4 +10,5 @@ export 'src/navigation/router_refresh.dart';
 export 'src/paging/paged_cubit.dart';
 export 'src/platform/connectivity_plus_monitor.dart';
 export 'src/platform/local_notifier.dart';
+export 'src/platform/local_user_verifier.dart';
 export 'src/security/secure_screen.dart';

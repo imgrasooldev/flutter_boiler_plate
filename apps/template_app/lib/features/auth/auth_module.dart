@@ -92,7 +92,10 @@ class AuthModule extends FeatureModule {
     SettingsSection(
       title: (context) => context.l10n.settingsAccount,
       order: 0,
-      builder: (_) => AccountSection(auth: di()),
+      builder: (_) => AccountSection(
+        auth: di(),
+        verifier: di.isRegistered<UserVerifier>() ? di() : null,
+      ),
     ),
   ];
 }

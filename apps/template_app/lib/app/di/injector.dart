@@ -35,8 +35,8 @@ final GetIt di = GetIt.instance;
 /// server, backup only without one.
 ///
 /// Tests pass their own [database], [preferences], [connectivity],
-/// [notifier], [tokens] and [installedVersion] so no platform plugin is
-/// touched.
+/// [notifier], [tokens], [userVerifier] and [installedVersion] so no
+/// platform plugin is touched.
 /// A [background] run (see `background_sync.dart`) wires the same graph but
 /// starts no timers, listeners or network refreshes.
 Future<List<FeatureModule>> configureDependencies(
@@ -47,6 +47,7 @@ Future<List<FeatureModule>> configureDependencies(
   ConnectivityMonitor? connectivity,
   Notifier? notifier,
   TokenStore? tokens,
+  UserVerifier? userVerifier,
   CrashReporter? crashReporter,
   AppVersion? installedVersion,
   bool background = false,
@@ -74,6 +75,8 @@ Future<List<FeatureModule>> configureDependencies(
     ..registerSingleton<Notifier>(notifier ?? await LocalNotifier.create())
     // Swap for an FCM / OneSignal adapter (docs/notifications.md).
     ..registerSingleton<PushMessaging>(const NoPushMessaging())
+    // Fingerprint / face / screen lock: app lock, confirmIdentity().
+    ..registerSingleton<UserVerifier>(userVerifier ?? LocalUserVerifier())
     // Sells nothing by default. Swap for an in_app_purchase adapter
     // (docs/billing.md) — purchases are verified by your server.
     ..registerSingleton<Billing>(const NoBilling())

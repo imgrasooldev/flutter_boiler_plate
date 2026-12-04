@@ -25,6 +25,7 @@ export 'src/result/result.dart';
 export 'src/review/app_review.dart';
 export 'src/security/session_expiry.dart';
 export 'src/security/token_store.dart';
+export 'src/security/user_verifier.dart';
 export 'src/storage/preferences_store.dart';
 export 'src/time/clock.dart';
 export 'src/utils/id_generator.dart';

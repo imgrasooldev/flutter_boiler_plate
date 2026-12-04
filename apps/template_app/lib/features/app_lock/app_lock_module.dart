@@ -7,13 +7,16 @@ import 'package:kit_core/kit_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
-import 'data/biometric_auth.dart';
 import 'presentation/app_lock_cubit.dart';
 import 'presentation/app_lock_gate.dart';
 import 'presentation/app_lock_section.dart';
 
 /// Optional fingerprint / face / PIN lock for the whole app. Local only, so
 /// it works in every data mode. Off until the user switches it on.
+///
+/// The check itself is the app-wide `UserVerifier` (registered in
+/// `injector.dart`), so other features can ask for it too — see
+/// `confirmIdentity`.
 class AppLockModule extends FeatureModule {
   const new();
 
@@ -21,12 +24,10 @@ class AppLockModule extends FeatureModule {
   String get name => 'app_lock';
 
   @override
-  void register(GetIt di, AppConfig config) => di
-    ..registerLazySingleton<BiometricAuth>(LocalBiometricAuth.new)
-    ..registerLazySingleton(
-      () => AppLockCubit(auth: di(), prefs: di(), clock: di()),
-      dispose: (cubit) => cubit.close(),
-    );
+  void register(GetIt di, AppConfig config) => di.registerLazySingleton(
+    () => AppLockCubit(verifier: di(), prefs: di(), clock: di()),
+    dispose: (cubit) => cubit.close(),
+  );
 
   @override
   Future<void> initialize(GetIt di) => di<AppLockCubit>().load();

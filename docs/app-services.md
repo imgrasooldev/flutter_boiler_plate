@@ -134,6 +134,19 @@ on start and after 30 seconds in the background. The app underneath stays
 alive — no lost drafts. Device PIN works as a fallback. Devices without a
 lock see a short note instead of the switch.
 
+`AppLockCubit` also has, for your own screens (the template does not show
+them — design them per app):
+
+- `state.kind` — `face`, `fingerprint`, `iris`, `screenLock` or `none`, to
+  say "Face ID" instead of "fingerprint";
+- `setTimeout(...)` with `AppLockCubit.timeoutChoices` (now, 30 s, 1 min,
+  5 min), saved on the device;
+- `state.lastResult` — `lockedOut` (too many tries) or `notSetUp` (nothing
+  set up in the phone's settings), to explain why unlocking failed.
+
+The check itself is the app-wide `UserVerifier`; see
+[Security → confirming it is really them](security.md#confirming-it-is-really-them).
+
 ## Notifications
 
 `Notifier` (kit_core) is registered for every app; `LocalNotifier` on
