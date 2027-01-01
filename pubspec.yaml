@@ -17,8 +17,8 @@ workspace:
   - apps/catalog
 
 dev_dependencies:
-  image: ^4.13.1
-  melos: ^8.6.0
+  image: ^4.15.1
+  melos: ^8.11.1
 
 melos:
   scripts:
